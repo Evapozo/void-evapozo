@@ -1,6 +1,6 @@
 # VOID · Práctica de maquetación
 
-Plataforma de moda desarrollada con HTML5, Sass y Bootstrap 5.3** bajo arquitectura mobile-first. 
+Plataforma de moda desarrollada con HTML5, Sass y Bootstrap 5.3 bajo arquitectura mobile-first. 
 
 El sitio aprovecha el sistema de rejilla y utilidades de Bootstrap para ofrecer una experiencia editorial, complementada con paneles Offcanvas nativos de Bootstrap tanto para el carrito de compras como para una interfaz de búsqueda interactiva con prendas sugeridas.
 
