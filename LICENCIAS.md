@@ -14,33 +14,31 @@ Para garantizar el estricto cumplimiento de la legalidad vigente en materia de p
 
 ## 2. Inventario Detallado de Recursos
 
-> **Nota de edición:** Rellena los campos marcados entre corchetes `[...]` con el nombre exacto de tu archivo local y la URL específica de la página de descarga de cada recurso. Copia y pega los bloques de elementos si has utilizado más archivos de un mismo autor.
-
 ### 2.1. Fotografía (Imágenes)
 
 * **Archivos:** `[snow1.webp, snow2.webp, snow3.webp, snow4.webp, snow6.webp y snow8.webp]`
   * **Autor / Creador:** Darina Belonogova
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/@darina-belonogova/]`
+  * **Enlace directo a la fuente:** <https://www.pexels.com/es-es/@darina-belonogova/>
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 
 * **Archivo:** `[glasses.webp]`
   * **Autor / Creador:** Julie Aagaard
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/foto/campo-cubierto-de-nieve-reflejada-en-gafas-2097120/]`
+  * **Enlace directo a la fuente:** <https://www.pexels.com/es-es/foto/campo-cubierto-de-nieve-reflejada-en-gafas-2097120/>
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 * **Archivo:** `[snow7.webp y snow7.2.webp]`
   * **Autor / Creador:** Tuğba Serçe
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/@tugba-serce-378234903/]`
+  * **Enlace directo a la fuente:** <https://www.pexels.com/es-es/@tugba-serce-378234903/>
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 * **Archivo:** `[snow5.webp]`
   * **Autor / Creador:** Николай Векшарев (Nikolay Veksharev)
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/foto/snowboarder-listo-para-montar-en-el-bosque-invernal-35582225/]`
+  * **Enlace directo a la fuente:** <https://www.pexels.com/es-es/foto/snowboarder-listo-para-montar-en-el-bosque-invernal-35582225/>
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 ### 2.2. Vídeo
@@ -48,13 +46,13 @@ Para garantizar el estricto cumplimiento de la legalidad vigente en materia de p
 * **Archivo:** `[video1.mp4]`
   * **Autor / Creador:** Darina Belonogova
   * **Plataforma (Fuente):** Pexels Videos
-  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/video/resfriado-nieve-montanas-naturaleza-7406585/]`
+  * **Enlace directo a la fuente:** <https://www.pexels.com/es-es/video/resfriado-nieve-montanas-naturaleza-7406585/>
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 * **Archivo:** `[video2.mp4]`
   * **Autor / Creador:** Darina Belonogova
   * **Plataforma (Fuente):** Pexels Videos
-  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/video/resfriado-nieve-hombre-invierno-7406574/]`
+  * **Enlace directo a la fuente:** <https://www.pexels.com/es-es/video/resfriado-nieve-hombre-invierno-7406574/>
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 ### 2.3. Audio y Efectos de Sonido
@@ -63,7 +61,7 @@ Para garantizar el estricto cumplimiento de la legalidad vigente en materia de p
   * **Título del Audio:** `[tommylynn-walking-in-snow-1-449066]`
   * **Autor / Creador:** `[TommyLynn]`
   * **Plataforma (Fuente):** Pixabay Sound Effects
-  * **Enlace directo a la fuente:** `[https://pixabay.com/sound-effects/walking-in-snow-1-449066/]`
+  * **Enlace directo a la fuente:** <https://pixabay.com/sound-effects/walking-in-snow-1-449066/>
   * **Tipo de Licencia:** Licencia de Contenido Pixabay (Equivalente a CC0 / Dominio Público)
 
 ### 2.4. Gráficos Vectoriales e Identidad Visual (SVG)
