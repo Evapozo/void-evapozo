@@ -1,16 +1,16 @@
 # VOID · Práctica de maquetación
 
-Plataforma de moda desarrollada con HTML5, Sass y Bootstrap 5.3 bajo arquitectura *mobile-first*. 
+Plataforma de moda desarrollada con HTML5, Sass y Bootstrap 5.3 bajo arquitectura mobile-first. 
 
 El sitio aprovecha el sistema de rejilla y utilidades de Bootstrap para ofrecer una experiencia editorial, complementada con paneles Offcanvas nativos de Bootstrap tanto para el carrito de compras como para una interfaz de búsqueda interactiva con prendas sugeridas.
 
-## Implementación Futura: *Drop* de Colección de Invierno
+## Implementación Futura: Drop de Colección de Invierno
 
-Como evolución prevista del proyecto, la pantalla principal (*Home*) está concebida para adaptarse al lanzamiento de un ***drop* de temporada (Colección de Invierno)**. En el sector del *fashion e-commerce*, es habitual reconfigurar dinámicamente el escaparate principal de la tienda para destacar cápsulas o lanzamientos limitados. Para esta fase futura, se integrará el material audiovisual seleccionado (fotografía editorial, vídeo atmosférico y audio ambiental sutil) con el fin de jerarquizar el lanzamiento y reforzar la estética invernal de **VOID**.
+Como evolución prevista del proyecto, la pantalla principal (Home) está concebida para adaptarse al lanzamiento de un drop de temporada (Colección de Invierno). En el sector del fashion e-commerce, es habitual reconfigurar dinámicamente el escaparate principal de la tienda para destacar cápsulas o lanzamientos limitados. Para esta fase futura, se integrará el material audiovisual seleccionado (fotografía editorial, vídeo atmosférico y audio ambiental sutil) con el fin de jerarquizar el lanzamiento y reforzar la estética invernal de VOID.
 
 ## Estructura
 
-```text
+```
 void/
 ├── .vscode/
 │   └── settings.json           → Configuración de Live Sass Compiler

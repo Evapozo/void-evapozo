@@ -18,64 +18,59 @@ Para garantizar el estricto cumplimiento de la legalidad vigente en materia de p
 
 ### 2.1. Fotografía (Imágenes)
 
-* **Archivo:** `[Nombre_archivo_1.jpg]`
+* **Archivos:** `[snow1.webp, snow2.webp, snow3.webp, snow4.webp, snow6.webp y snow8.webp]`
   * **Autor / Creador:** Darina Belonogova
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[Pegar URL exacta de la foto en Pexels]`
+  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/@darina-belonogova/]`
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
-* **Archivo:** `[Nombre_archivo_2.jpg]`
-  * **Autor / Creador:** Darina Belonogova
-  * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[Pegar URL exacta de la foto en Pexels]`
-  * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
-* **Archivo:** `[Nombre_archivo_3.jpg]`
+* **Archivo:** `[glasses.webp]`
   * **Autor / Creador:** Julie Aagaard
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[Pegar URL exacta de la foto en Pexels]`
+  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/foto/campo-cubierto-de-nieve-reflejada-en-gafas-2097120/]`
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
-* **Archivo:** `[Nombre_archivo_4.jpg]`
+* **Archivo:** `[snow7.webp y snow7.2.webp]`
   * **Autor / Creador:** Tuğba Serçe
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[Pegar URL exacta de la foto en Pexels]`
+  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/@tugba-serce-378234903/]`
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
-* **Archivo:** `[Nombre_archivo_5.jpg]`
-  * **Autor / Creador:** Николай Векшарев *(Nikolay Veksharev)*
+* **Archivo:** `[snow5.webp]`
+  * **Autor / Creador:** Николай Векшарев (Nikolay Veksharev)
   * **Plataforma (Fuente):** Pexels
-  * **Enlace directo a la fuente:** `[Pegar URL exacta de la foto en Pexels]`
+  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/foto/snowboarder-listo-para-montar-en-el-bosque-invernal-35582225/]`
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 ### 2.2. Vídeo
 
-* **Archivo:** `[Nombre_video_1.mp4]`
+* **Archivo:** `[video1.mp4]`
   * **Autor / Creador:** Darina Belonogova
   * **Plataforma (Fuente):** Pexels Videos
-  * **Enlace directo a la fuente:** `[Pegar URL exacta del vídeo en Pexels]`
+  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/video/resfriado-nieve-montanas-naturaleza-7406585/]`
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
-* **Archivo:** `[Nombre_video_2.mp4]`
+* **Archivo:** `[video2.mp4]`
   * **Autor / Creador:** Darina Belonogova
   * **Plataforma (Fuente):** Pexels Videos
-  * **Enlace directo a la fuente:** `[Pegar URL exacta del vídeo en Pexels]`
+  * **Enlace directo a la fuente:** `[https://www.pexels.com/es-es/video/resfriado-nieve-hombre-invierno-7406574/]`
   * **Tipo de Licencia:** Licencia Pexels (Equivalente a CC0 / Dominio Público)
 
 ### 2.3. Audio y Efectos de Sonido
 
-* **Archivo:** `[Nombre_audio.mp3]`
-  * **Título del Audio:** `[Título del efecto de sonido]`
-  * **Autor / Creador:** `[Nombre del autor en Pixabay]`
+* **Archivo:** `[walking-in-snow-1.mp3]`
+  * **Título del Audio:** `[tommylynn-walking-in-snow-1-449066]`
+  * **Autor / Creador:** `[TommyLynn]`
   * **Plataforma (Fuente):** Pixabay Sound Effects
-  * **Enlace directo a la fuente:** `[Pegar URL exacta del audio en Pixabay]`
+  * **Enlace directo a la fuente:** `[https://pixabay.com/sound-effects/walking-in-snow-1-449066/]`
   * **Tipo de Licencia:** Licencia de Contenido Pixabay (Equivalente a CC0 / Dominio Público)
 
 ### 2.4. Gráficos Vectoriales e Identidad Visual (SVG)
 
 * **Archivo:** `logo-void.svg`
   * **Autor / Herramienta:** Generado mediante IA (Google Gemini)
-  * **Fuente:** Creación vectorial propia a medida para el proyecto **VOID**
+  * **Fuente:** Creación vectorial propia a medida para el proyecto VOID
   * **Referencia:** Archivo vectorial nativo integrado en el repositorio del proyecto
   * **Tipo de Licencia:** **Dominio Público (CC0)** — Obra generada por IA libre de derechos de autor de terceros
 
