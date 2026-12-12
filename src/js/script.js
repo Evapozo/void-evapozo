@@ -93,8 +93,3 @@ function configurarOffcanvas() {
     });
   }
 }
-
-// Ejecutamos las dos funciones cuando el HTML ya está cargado
-// (los scripts se encuentran al final del <body>).
-configurarValidacion();
-configurarOffcanvas();

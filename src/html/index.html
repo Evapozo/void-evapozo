@@ -8,8 +8,8 @@
     <title>VOID · Moda urbana minimalista</title>
 
     <!-- Bootstrap Icons local + CSS generado con Sass -->
-    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="../css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/custom.css">
 </head>
 
 <body>
@@ -23,7 +23,7 @@
             <div class="container-fluid px-3 px-lg-4 position-relative">
 
                 <!-- Zona izquierda: menú móvil + categorías de escritorio -->
-                 <!-- El botón hamburguesa abre el menú lateral (Offcanvas) 
+                <!-- El botón hamburguesa abre el menú lateral (Offcanvas) 
                   en todas las resoluciones, complementado en el escritorio por accesos directos Mujer/Hombre. -->
                 <div class="d-flex align-items-center gap-3">
                     <button class="btn btn-link p-0 header-btn" type="button" data-bs-toggle="offcanvas"
@@ -73,7 +73,7 @@
                         data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas"
                         aria-label="Abrir cesta de la compra, 2 productos">
                         <i class="bi bi-bag fs-5 lh-1" aria-hidden="true"></i>
-                        <span
+                        <span id="contador"
                             class="position-absolute top-0 start-100 translate-middle badge rounded-pill header-cart-badge">
                             2
                         </span>
@@ -89,55 +89,35 @@
         <h1 class="visually-hidden">VOID · Moda urbana minimalista</h1>
 
         <!-- ============================================================
-        HERO · Pantalla completa y dos columnas hombre/mujer
-        Móvil: imagen de mujer de fondo (col-12) con ambos botones centrados.
-        Escritorio: mujer y hombre al 50% con sus botones correspondientes.
+        HERO · Imagen inicial en pantalla completa, videos e imagenes de diferentes tamaños
+        y un solo boton para enlace a las novedades
+        Móvil: imagen reescalada a movil o cambio de imagen con botones y texto centrados.
+        <script> src "" defer </script>
         ============================================================ -->
-        <section aria-label="Colecciones destacadas" class="position-relative vh-100 overflow-hidden">
-            <div class="container-fluid g-0 h-100">
-                <div class="row g-0 h-100">
+        <section aria-label="Colección de invierno" class="position-relative vh-100 overflow-hidden">
+            <picture class="d-block w-100 h-100">
+                <!-- Escritorio (768px o más): imagen horizontal -->
+                <source media="(min-width: 768px)" srcset="../media-bruto/img/hero.jpg 1x">
 
-                    <!-- Columna Mujer: fondo en móvil y 50% en escritorio -->
-                    <div id="mujer" class="col-12 col-md-6 position-relative h-100 overflow-hidden">
-                        <img src="img/cat-mujer.jpg"
-                            class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-                            alt="Bolso de la colección de mujer VOID">
-                        <div class="position-absolute top-0 start-0 w-100 h-100 bg-black opacity-50"></div>
+                <!-- Móvil (menos de 768px): imagen vertical -->
+                <img src="../media/img/snow1.webp" srcset="../media/img/snow1.webp 1x" sizes="100vw"
+                    fetchpriority="high" decoding="async" class="w-100 h-100 object-fit-cover"
+                    alt="Conjunto de montaña VOID">
+            </picture>
 
-                        <!-- Botón individual de Mujer: visible únicamente en escritorio -->
-                        <a href="#pills-mujer"
-                            class="btn btn-light position-absolute bottom-0 start-50 translate-middle-x mb-5 px-5 py-3 d-none d-md-inline-block z-2">
-                            Mujer
-                        </a>
-                    </div>
+            <a href="#colecciones-novedades"
+                class="btn btn-light position-absolute bottom-0 start-50 translate-middle-x mb-5 px-5 py-3 z-2">
+                shop now
+            </a>
+        </section>
 
-                    <!-- Columna Hombre: oculta en móvil, visible desde md -->
-                    <div id="hombre" class="col-md-6 d-none d-md-block position-relative h-100 overflow-hidden">
-                        <img src="img/cat-hombre.jpg"
-                            class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-                            alt="Pantalón de la colección de hombre VOID">
-                        <div class="position-absolute top-0 start-0 w-100 h-100 bg-black opacity-50"></div>
-
-                        <!-- Botón individual de Hombre: visible únicamente en escritorio  -->
-                        <a href="#pills-hombre"
-                            class="btn btn-light position-absolute bottom-0 start-50 translate-middle-x mb-5 px-5 py-3 d-none d-md-inline-block z-2">
-                            Hombre
-                        </a>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Contenedor flotante exclusivo para móvil: muestra ambos botones centrados sobre la pantalla -->
-            <div
-                class="position-absolute bottom-0 start-50 translate-middle-x mb-5 d-flex gap-2 d-md-none z-2 w-100 justify-content-center px-3">
-                <a href="#pills-mujer" class="btn btn-light px-4 py-3 flex-fill text-center">
-                    Mujer
-                </a>
-                <a href="#pills-hombre" class="btn btn-light px-4 py-3 flex-fill text-center">
-                    Hombre
-                </a>
-            </div>
+        <!-- ============================================================
+         NOVEDADES
+         Panel de novedades con imagenes y videos.
+         ============================================================ -->
+        <section id="novedades">
+            <h2>Novedades</h2>
+            <div class="rejilla" id="rejilla"></div>
         </section>
 
 
@@ -229,8 +209,6 @@
         </div>
     </footer>
 
-
-
     <!-- ============================================================
        OFF CANVAS · MENÚ MÓVIL
        Se abre con el botón hamburguesa y sus enlaces se cierran
@@ -276,11 +254,13 @@
                         <div class="d-flex flex-column gap-0 ps-3 border-start">
                             <a class="nav-link px-0 text-secondary small tracking-wide"
                                 href="#camisetas-mujer">Camisetas</a>
-                            <a class="nav-link px-0 text-secondary small tracking-wide" href="#hoodies-mujer">Hoodies</a>
+                            <a class="nav-link px-0 text-secondary small tracking-wide"
+                                href="#hoodies-mujer">Hoodies</a>
                             <a class="nav-link px-0 text-secondary small tracking-wide"
                                 href="#pantalones-mujer">Pantalones</a>
                             <a class="nav-link px-0 text-secondary small tracking-wide" href="#jeans-mujer">Jeans</a>
-                            <a class="nav-link px-0 text-secondary small tracking-wide" href="#calzado-mujer">Calzado</a>
+                            <a class="nav-link px-0 text-secondary small tracking-wide"
+                                href="#calzado-mujer">Calzado</a>
                             <a class="nav-link px-0 text-secondary small tracking-wide"
                                 href="#accesorios-mujer">Accesorios</a>
                         </div>
@@ -304,11 +284,13 @@
                         <div class="d-flex flex-column gap-0 ps-3 border-start">
                             <a class="nav-link px-0 text-secondary small tracking-wide"
                                 href="#camisetas-hombre">Camisetas</a>
-                            <a class="nav-link px-0 text-secondary small tracking-wide" href="#hoodies-hombre">Hoodies</a>
+                            <a class="nav-link px-0 text-secondary small tracking-wide"
+                                href="#hoodies-hombre">Hoodies</a>
                             <a class="nav-link px-0 text-secondary small tracking-wide"
                                 href="#pantalones-hombre">Pantalones</a>
                             <a class="nav-link px-0 text-secondary small tracking-wide" href="#jeans-hombre">Jeans</a>
-                            <a class="nav-link px-0 text-secondary small tracking-wide" href="#calzado-hombre">Calzado</a>
+                            <a class="nav-link px-0 text-secondary small tracking-wide"
+                                href="#calzado-hombre">Calzado</a>
                             <a class="nav-link px-0 text-secondary small tracking-wide"
                                 href="#accesorios-hombre">Accesorios</a>
                         </div>
@@ -391,7 +373,7 @@
     <!-- ============================================================
      OVERLAY DE BÚSQUEDA con Bootstrap
      ============================================================ -->
-     <!--he usado aside, considero que podría ser div-->
+    <!--he usado aside, considero que podría ser div-->
     <aside class="offcanvas offcanvas-top vh-100 bg-white" tabindex="-1" id="searchOverlay"
         aria-labelledby="searchOverlayLabel">
 
@@ -494,8 +476,9 @@
     </aside>
 
     <!-- Bootstrap con Popper incluido + JavaScript -->
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/productos.js"></script>
 </body>
 
 </html>
