@@ -311,65 +311,33 @@
        OFF CANVAS · CARRITO LATERAL
        Incluye dos productos estáticos y el total de la compra.
        ============================================================ -->
-    <aside class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
-        <div class="offcanvas-header border-bottom">
-            <h2 class="offcanvas-title text-uppercase tracking-wide" id="cartOffcanvasLabel">
-                Tu cesta <span class="text-secondary fs-6">(2)</span>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartTitulo">
+        <div class="offcanvas-header border-bottom p-4">
+            <h2 class="offcanvas-title text-uppercase" id="cartTitulo" style="letter-spacing: .15em">
+                Tu cesta <span id="cesta-cantidad" class="fs-6 text-secondary">(0)</span>
             </h2>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar cesta"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
         </div>
 
-        <div class="offcanvas-body d-flex flex-column">
+        <div class="offcanvas-body d-flex flex-column px-4">
+            <!-- Solo los productos: lo rellena productos.js -->
+            <div id="cesta-lista" class="flex-grow-1"></div>
 
-            <!-- Producto 1 -->
-            <div class="d-flex gap-3 pb-3 mb-3 border-bottom">
-                <img src="img/bolso.jpg" alt="Bolso en color negro" class="flex-shrink-0 object-fit-cover" width="90"
-                    height="110" loading="lazy">
-                <div class="flex-grow-1">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <h3 class="h6 mb-1">Bolso</h3>
-                        <button type="button" class="btn btn-link text-secondary p-0 lh-1" aria-label="Eliminar Bolso">
-                            <i class="bi bi-x-lg" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                    <p class="small text-secondary mb-2">Talla única · Negro</p>
-                    <p class="mb-0 fw-semibold">49,00 €</p>
+            <div class="border-top pt-4">
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-uppercase">Total</span>
+                    <strong id="cesta-total">0,00 €</strong>
                 </div>
+                <p class="small text-secondary">Envío y devoluciones gratuitos en pedidos superiores a 35 €.</p>
+                <button type="button" class="btn btn-dark rounded-0 w-100 py-3 text-uppercase small">Tramitar
+                    pedido</button>
+                <button type="button"
+                    class="btn btn-link w-100 mt-2 text-uppercase small text-secondary text-decoration-none"
+                    data-bs-dismiss="offcanvas">Seguir comprando</button>
             </div>
-
-            <!-- Producto 2 -->
-            <div class="d-flex gap-3 pb-3 mb-3 border-bottom">
-                <img src="img/cargo.jpg" alt="Pantalón cargo Void en estampado camuflaje"
-                    class="flex-shrink-0 object-fit-cover" width="90" height="110" loading="lazy">
-                <div class="flex-grow-1">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <h3 class="h6 mb-1">Pantalón Cargo</h3>
-                        <button type="button" class="btn btn-link text-secondary p-0 lh-1"
-                            aria-label="Eliminar Pantalón Cargo">
-                            <i class="bi bi-x-lg" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                    <p class="small text-secondary mb-2">Talla M · Pantalón camuflaje</p>
-                    <p class="mb-0 fw-semibold">50,00 €</p>
-                </div>
-            </div>
-
-            <!-- Total y acción de compra -->
-            <div class="mt-auto pt-4 border-top">
-                <div class="d-flex justify-content-between mb-2">
-                    <span class="text-uppercase small tracking-wide">Total</span>
-                    <strong>99,00 €</strong>
-                </div>
-                <p class="small text-secondary mb-4">Envío y devoluciones gratuitos en pedidos superiores a 35 €.</p>
-                <button type="button" class="btn btn-dark w-100">Tramitar pedido</button>
-                <button type="button" id="cerrarCarrito"
-                    class="btn btn-link link-secondary w-100 mt-2 text-decoration-none">
-                    Seguir comprando
-                </button>
-            </div>
-
         </div>
-    </aside>
+    </div>
     <!-- ============================================================
      OVERLAY DE BÚSQUEDA con Bootstrap
      ============================================================ -->
