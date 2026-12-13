@@ -1,5 +1,4 @@
-// Estilos de la sección Novedades
-@use "sass:color";
+  // Estilos de la sección Novedades
 
 $color-texto: black;
 $color-fondo: white;
@@ -36,7 +35,7 @@ $tablet: 800px;
 
   &.grande {
     grid-column: span 2;
-    min-height: max(300px, 36vw);
+    min-height: #{"max(300px, 36vw)"};
   }
 
   img, video {
@@ -79,7 +78,7 @@ $tablet: 800px;
   justify-content: center;
   gap: 6px;
   padding: 10px;
-  background: color.change($color-fondo, $alpha: 0.92);
+  background: rgba($color-fondo, 0.92);
   opacity: 0;
   transform: translateY(10px);
   transition: opacity .25s, transform .25s;

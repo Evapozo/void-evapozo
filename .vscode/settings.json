@@ -3,11 +3,11 @@
     {
       "format": "expanded",
       "extensionName": ".css",
-      "savePath": "/css"
+      "savePath": "/src/css"
     }
   ],
   "liveSassCompile.settings.includeItems": [
-    "scss/custom.scss"
+    "/src/scss/custom.scss"
   ],
   "liveSassCompile.settings.generateMap": false
 }
