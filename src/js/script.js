@@ -93,3 +93,5 @@ function configurarOffcanvas() {
     });
   }
 }
+configurarValidacion();
+configurarOffcanvas();

@@ -1,16 +1,20 @@
-// Para añadir contenido solo tienes que añadir una línea a esta lista.
-// El orden de la lista es el orden en pantalla. en una tienda real el array se sustituiría por datos del servidor o de una API.
 const elementos = [
   // Fila 1
-  { tipo: "prenda", nombre: "Chaqueta Oscura", precio: 159, archivo: "../media/img/snow1.webp" },
-  { tipo: "prenda", nombre: "Chaqueta Clara", precio: 159, archivo: "../media/img/snow2.webp" },
+  { tipo: "prenda", nombre: "Chaqueta Tecnica Negra", precio: 159, archivo: "../media/img/snow1.webp",
+    fotos: ["../media/img/snow2.webp", "../media/img/snow5.webp"] },
+  { tipo: "prenda", nombre: "Chaqueta Tecnica Blanca", precio: 159, archivo: "../media/img/snow2.webp",
+    fotos: ["../media/img/snow1.webp", "../media/img/snow6.webp"] },
   { tipo: "media", archivo: "../media/img/snow6.webp", descripcion: "Detalle de la chaqueta" },
-  { tipo: "prenda", nombre: "Camiseta Verde", precio: 55, archivo: "../media/img/glasses.webp" },
+  { tipo: "prenda", nombre: "Gafas de Ski", precio: 55, archivo: "../media/img/glasses.webp",
+    fotos: ["../media/img/snow3.webp", "../media/img/snow7.webp"] },
   // Fila 2
   { tipo: "media", archivo: "../media/img/sudaderas.jpg", descripcion: "Sudaderas negra y granate" },
-  { tipo: "prenda", nombre: "Sudadera Negra", precio: 69, archivo: "../media/img/snow3.webp", nuevo: true },
-  { tipo: "prenda", nombre: "Sudadera Granate", precio: 69, archivo: "../media/img/snow4.webp", nuevo: true },
-  { tipo: "prenda", nombre: "Camiseta Rosa", precio: 55, archivo: "../media/img/snow5.webp" },
+  { tipo: "prenda", nombre: "Sudadera Negra", precio: 69, archivo: "../media/img/snow3.webp", nuevo: true,
+    fotos: ["../media/img/snow4.webp", "../media/img/snow1.webp"] },
+  { tipo: "prenda", nombre: "Pantalon Tecnico", precio: 69, archivo: "../media/img/snow4.webp", nuevo: true,
+    fotos: ["../media/img/snow5.webp", "../media/img/snow3.webp"] },
+  { tipo: "prenda", nombre: "Chaqueta Tecnica", precio: 55, archivo: "../media/img/snow5.webp",
+    fotos: ["../media/img/snow7.webp", "../media/img/snow2.webp"] },
   // Fila 3
   { tipo: "media", archivo: "../media/video/video1.mp4", descripcion: "Vídeo de la campaña de invierno", grande: true },
   { tipo: "media", archivo: "../media/img/snow7.webp", descripcion: "Modelo en el campo", grande: true }
@@ -39,11 +43,16 @@ function crearTarjeta(item) {
     .map(talla => `<button type="button" data-nombre="${item.nombre}" data-talla="${talla}">${talla}</button>`)
     .join("");
 
+  const flechas = item.fotos ? `
+        <button type="button" class="flecha anterior" data-mover="-1" aria-label="Foto anterior de ${item.nombre}">&lt;</button>
+        <button type="button" class="flecha siguiente" data-mover="1" aria-label="Foto siguiente de ${item.nombre}">&gt;</button>` : "";
+
   return `
     <article>
-      <div class="foto">
+      <div class="foto" data-nombre="${item.nombre}">
         ${item.nuevo ? '<span class="etiqueta">New in</span>' : ""}
         ${crearMedia(item.archivo, item.nombre)}
+        ${flechas}
         <div class="tallas">${botones}</div>
         <button type="button" class="mas" aria-label="Ver tallas de ${item.nombre}" aria-expanded="false">+</button>
       </div>
@@ -67,27 +76,50 @@ const cestaLista = document.getElementById("cesta-lista");
 const cestaCantidad = document.getElementById("cesta-cantidad");
 const cestaTotal = document.getElementById("cesta-total");
 
+const ENVIO_GRATIS = 100; // euros necesarios para el envío gratuito
 const formatearPrecio = precio => `${precio.toFixed(2).replace(".", ",")} €`;
 
 // Vuelve a dibujar la cesta a partir del array
 function pintarCesta() {
   cestaLista.innerHTML = cesta.map((prenda, posicion) => `
-    <div class="d-flex gap-3 py-3 border-bottom">
-      <img src="${prenda.archivo}" alt="" width="88" height="130" class="object-fit-cover">
-      <div class="flex-grow-1">
-        <p class="mb-1">${prenda.nombre}</p>
-        <p class="small text-secondary mb-2">Talla ${prenda.talla}</p>
-        <p class="fs-5 fw-bold mb-0">${formatearPrecio(prenda.precio)}</p>
+    <div class="cesta-item">
+      <img src="${prenda.archivo}" alt="">
+      <div>
+        <p class="nombre">${prenda.nombre}</p>
+        <p class="precio">${formatearPrecio(prenda.precio)}</p>
+        <p class="talla">Talla ${prenda.talla}</p>
+        <div class="controles">
+          <div class="cantidad" role="group" aria-label="Cantidad de ${prenda.nombre}">
+            <button type="button" data-cambio="-1" data-posicion="${posicion}"
+              aria-label="Quitar una unidad" ${prenda.cantidad === 1 ? "disabled" : ""}>−</button>
+            <span>${prenda.cantidad}</span>
+            <button type="button" data-cambio="1" data-posicion="${posicion}"
+              aria-label="Añadir una unidad">+</button>
+          </div>
+          <button type="button" class="papelera" data-eliminar data-posicion="${posicion}"
+            aria-label="Eliminar ${prenda.nombre}, talla ${prenda.talla}">
+            <i class="bi bi-trash" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
-      <button type="button" class="btn-close small align-self-start" data-posicion="${posicion}"
+      <button type="button" class="btn-close eliminar" data-eliminar data-posicion="${posicion}"
         aria-label="Eliminar ${prenda.nombre}, talla ${prenda.talla}"></button>
-    </div>`).join("") || `<p class="py-3">Tu cesta está vacía.</p>`;
+    </div>`).join("") || `<p class="py-3 text-center">Tu cesta está vacía.</p>`;
 
-  const total = cesta.reduce((suma, prenda) => suma + prenda.precio, 0);
+  const unidades = cesta.reduce((suma, prenda) => suma + prenda.cantidad, 0);
+  const total = cesta.reduce((suma, prenda) => suma + prenda.precio * prenda.cantidad, 0);
   cestaTotal.textContent = formatearPrecio(total);
-  cestaCantidad.textContent = `(${cesta.length})`;
-  contador.textContent = cesta.length;
-  contador.closest("button").setAttribute("aria-label", `Abrir cesta de la compra, ${cesta.length} productos`);
+  document.getElementById("cesta-total-boton").textContent = formatearPrecio(total);
+  document.getElementById("cesta-articulos").textContent = `${unidades} ${unidades === 1 ? "artículo" : "artículos"}`;
+
+  const falta = ENVIO_GRATIS - total;
+  document.getElementById("envio-mensaje").textContent = falta > 0
+    ? `¡Te faltan ${formatearPrecio(falta)} para el envío gratuito!`
+    : "¡Tienes envío gratuito!";
+  document.getElementById("envio-barra").value = Math.min(100, total / ENVIO_GRATIS * 100);
+  cestaCantidad.textContent = `(${unidades})`;
+  contador.textContent = unidades;
+  contador.closest("button").setAttribute("aria-label", `Abrir cesta de la compra, ${unidades} productos`);
 }
 
 // Clics en las tarjetas
@@ -105,18 +137,44 @@ rejilla.addEventListener("click", evento => {
   if (!boton) return;
 
   const prenda = elementos.find(item => item.nombre === boton.dataset.nombre);
-  cesta.push({ ...prenda, talla: boton.dataset.talla });
+  const talla = boton.dataset.talla;
+  // Si ya está esa prenda en esa talla, solo sube la cantidad
+  const repetida = cesta.find(p => p.nombre === prenda.nombre && p.talla === talla);
+  if (repetida) {
+    repetida.cantidad++;
+  } else {
+    cesta.push({ ...prenda, talla, cantidad: 1 });
+  }
   pintarCesta();
   mostrarTallas(boton.closest(".foto"), false);
 });
 
-// Clic en la X de la cesta
+// Clics dentro de la cesta: +, − y X
 cestaLista.addEventListener("click", evento => {
-  const quitar = evento.target.closest("button[data-posicion]");
-  if (!quitar) return;
+  const control = evento.target.closest("button[data-posicion]");
+  if (!control) return;
 
-  cesta.splice(Number(quitar.dataset.posicion), 1);
+  const posicion = Number(control.dataset.posicion);
+  if (control.hasAttribute("data-eliminar")) {
+    cesta.splice(posicion, 1);
+  } else {
+    cesta[posicion].cantidad += Number(control.dataset.cambio);
+  }
   pintarCesta();
 });
 
 pintarCesta();
+
+// Flechas para pasar las fotos de una prenda
+rejilla.addEventListener("click", evento => {
+  const flecha = evento.target.closest(".flecha");
+  if (!flecha) return;
+
+  const foto = flecha.closest(".foto");
+  const prenda = elementos.find(item => item.nombre === foto.dataset.nombre);
+  const fotos = [prenda.archivo, ...prenda.fotos];
+  // El % hace que después de la última vuelva a la primera
+  const indice = (Number(foto.dataset.indice || 0) + Number(flecha.dataset.mover) + fotos.length) % fotos.length;
+  foto.dataset.indice = indice;
+  foto.querySelector("img").src = fotos[indice];
+});

@@ -313,29 +313,31 @@
        ============================================================ -->
 
     <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartTitulo">
-        <div class="offcanvas-header border-bottom p-4">
-            <h2 class="offcanvas-title text-uppercase" id="cartTitulo" style="letter-spacing: .15em">
-                Tu cesta <span id="cesta-cantidad" class="fs-6 text-secondary">(0)</span>
-            </h2>
+        <div class="offcanvas-header border-bottom">
+            <h2 class="offcanvas-title fs-5" id="cartTitulo">Tu cesta <span id="cesta-cantidad"
+                    class="text-secondary">(0)</span></h2>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
         </div>
 
-        <div class="offcanvas-body d-flex flex-column px-4">
-            <!-- Solo los productos: lo rellena productos.js -->
-            <div id="cesta-lista" class="flex-grow-1"></div>
-
-            <div class="border-top pt-4">
-                <div class="d-flex justify-content-between mb-3">
-                    <span class="text-uppercase">Total</span>
-                    <strong id="cesta-total">0,00 €</strong>
-                </div>
-                <p class="small text-secondary">Envío y devoluciones gratuitos en pedidos superiores a 35 €.</p>
-                <button type="button" class="btn btn-dark rounded-0 w-100 py-3 text-uppercase small">Tramitar
-                    pedido</button>
-                <button type="button"
-                    class="btn btn-link w-100 mt-2 text-uppercase small text-secondary text-decoration-none"
-                    data-bs-dismiss="offcanvas">Seguir comprando</button>
+        <div class="offcanvas-body p-3">
+            <div class="envio">
+                <span id="envio-mensaje" aria-live="polite"></span>
+                <progress id="envio-barra" max="100" value="0" aria-label="Progreso hasta el envío gratuito"></progress>
             </div>
+            <!-- Solo los productos: lo rellena productos.js -->
+            <div id="cesta-lista"></div>
+        </div>
+
+        <div class="cesta-pie">
+            <div class="d-flex justify-content-between fs-5">
+                <span>Subtotal</span>
+                <span id="cesta-total">0,00 €</span>
+            </div>
+            <p class="small text-secondary" id="cesta-articulos">0 artículos</p>
+            <button type="button" class="finalizar">Finalizar compra · <span id="cesta-total-boton">0,00
+                    €</span></button>
+            <button type="button" class="btn btn-link w-100 mt-2 small text-secondary"
+                data-bs-dismiss="offcanvas">Seguir comprando</button>
         </div>
     </div>
     <!-- ============================================================

@@ -1,4 +1,4 @@
-  // Estilos de la sección Novedades
+// Estilos de la sección Novedades
 
 $color-texto: black;
 $color-fondo: white;
@@ -6,8 +6,14 @@ $color-borde: #ccc;
 $tablet: 800px;
 
 #novedades {
-  * { box-sizing: border-box; margin: 0; }
-  h2 { padding: 16px; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  h2 {
+    padding: 16px;
+  }
 }
 
 .rejilla {
@@ -38,14 +44,18 @@ $tablet: 800px;
     min-height: #{"max(300px, 36vw)"};
   }
 
-  img, video {
+  img,
+  video {
     position: absolute;
     inset: 0;
   }
 }
 
-.foto, .media {
-  img, video {
+.foto,
+.media {
+
+  img,
+  video {
     display: block;
     width: 100%;
     height: 100%;
@@ -66,6 +76,12 @@ $tablet: 800px;
   justify-content: space-between;
   gap: 8px;
   padding: 10px;
+  font-size: 14px;
+
+  h3 {
+    font-size: inherit;
+    font-weight: normal;
+  }
 }
 
 // Recuadro de tallas
@@ -121,6 +137,7 @@ $tablet: 800px;
 
 // Ordenador: las tallas salen al pasar el ratón (o con teclado)
 @media (hover: hover) {
+
   .foto:hover .tallas,
   .foto:has(:focus-visible) .tallas {
     opacity: 1;
@@ -130,7 +147,9 @@ $tablet: 800px;
 
 // Móvil: las tallas salen al pulsar el +
 @media (hover: none) {
-  .mas { display: block; }
+  .mas {
+    display: block;
+  }
 
   .tallas {
     bottom: 56px;
@@ -144,6 +163,184 @@ $tablet: 800px;
       transform: none;
     }
 
-    .mas { transform: rotate(45deg); }
+    .mas {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+// Estilos del panel de la cesta
+#cartOffcanvas {
+
+  .envio,
+  .cesta-item {
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+  }
+
+  // Barra de envío gratuito
+  .envio {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: #f7f7f7;
+    font-size: 14px;
+
+    progress {
+      display: block;
+      width: 100%;
+      height: 4px;
+      margin-top: 10px;
+      appearance: none;
+      border: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ddd;
+    }
+
+    progress::-webkit-progress-bar {
+      background: #ddd;
+    }
+
+    progress::-webkit-progress-value {
+      background: #111;
+      transition: width .3s;
+    }
+
+    progress::-moz-progress-bar {
+      background: #111;
+    }
+  }
+
+  // Cada producto
+  .cesta-item {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px;
+    font-size: 14px;
+
+    img {
+      width: 80px;
+      height: 104px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .nombre {
+      padding-right: 24px;
+      text-transform: uppercase;
+    }
+
+    .precio {
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .talla {
+      color: #777;
+    }
+  }
+
+  .eliminar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 10px;
+  }
+
+  .controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  // Selector de cantidad en forma de píldora
+  .cantidad {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    button,
+    span {
+      width: 30px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+    }
+  }
+
+  .cantidad button,
+  .papelera {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    &:disabled {
+      color: #bbb;
+      cursor: default;
+    }
+  }
+
+  .papelera {
+    color: #888;
+  }
+
+  // Pie fijo
+  .cesta-pie {
+    padding: 16px;
+    border-top: 1px solid #e8e8e8;
+  }
+
+  .finalizar {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #111;
+    color: white;
+  }
+}
+
+// Flechas para pasar fotos
+.flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .25s;
+
+  &.anterior {
+    left: 8px;
+  }
+
+  &.siguiente {
+    right: 8px;
+  }
+}
+
+.foto:hover .flecha {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .flecha {
+    opacity: 1;
   }
 }

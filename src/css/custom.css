@@ -11974,12 +11974,16 @@ header.fixed-top.header-scrolled .navbar .header-cart-badge {
   grid-column: span 2;
   min-height: max(300px, 36vw);
 }
-.media img, .media video {
+.media img,
+.media video {
   position: absolute;
   inset: 0;
 }
 
-.foto img, .foto video, .media img, .media video {
+.foto img,
+.foto video,
+.media img,
+.media video {
   display: block;
   width: 100%;
   height: 100%;
@@ -11999,6 +12003,11 @@ header.fixed-top.header-scrolled .navbar .header-cart-badge {
   justify-content: space-between;
   gap: 8px;
   padding: 10px;
+  font-size: 14px;
+}
+.info h3, .info .h3 {
+  font-size: inherit;
+  font-weight: normal;
 }
 
 .tallas {
@@ -12071,5 +12080,150 @@ header.fixed-top.header-scrolled .navbar .header-cart-badge {
   }
   .foto.abierta .mas {
     transform: rotate(45deg);
+  }
+}
+#cartOffcanvas .envio,
+#cartOffcanvas .cesta-item {
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+}
+#cartOffcanvas .envio {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #f7f7f7;
+  font-size: 14px;
+}
+#cartOffcanvas .envio progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 10px;
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ddd;
+}
+#cartOffcanvas .envio progress::-webkit-progress-bar {
+  background: #ddd;
+}
+#cartOffcanvas .envio progress::-webkit-progress-value {
+  background: #111;
+  transition: width 0.3s;
+}
+#cartOffcanvas .envio progress::-moz-progress-bar {
+  background: #111;
+}
+#cartOffcanvas .cesta-item {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px;
+  font-size: 14px;
+}
+#cartOffcanvas .cesta-item img {
+  width: 80px;
+  height: 104px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+#cartOffcanvas .cesta-item p {
+  margin: 0;
+}
+#cartOffcanvas .cesta-item .nombre {
+  padding-right: 24px;
+  text-transform: uppercase;
+}
+#cartOffcanvas .cesta-item .precio {
+  font-size: 17px;
+  font-weight: bold;
+}
+#cartOffcanvas .cesta-item .talla {
+  color: #777;
+}
+#cartOffcanvas .eliminar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 10px;
+}
+#cartOffcanvas .controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+#cartOffcanvas .cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+#cartOffcanvas .cantidad button,
+#cartOffcanvas .cantidad span {
+  width: 30px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+}
+#cartOffcanvas .cantidad button,
+#cartOffcanvas .papelera {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+#cartOffcanvas .cantidad button:disabled,
+#cartOffcanvas .papelera:disabled {
+  color: #bbb;
+  cursor: default;
+}
+#cartOffcanvas .papelera {
+  color: #888;
+}
+#cartOffcanvas .cesta-pie {
+  padding: 16px;
+  border-top: 1px solid #e8e8e8;
+}
+#cartOffcanvas .finalizar {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #111;
+  color: white;
+}
+
+.flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: black;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.flecha.anterior {
+  left: 8px;
+}
+.flecha.siguiente {
+  right: 8px;
+}
+
+.foto:hover .flecha {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .flecha {
+    opacity: 1;
   }
 }
