@@ -18,10 +18,10 @@ Maquetación *mobile-first* de una tienda online de moda minimalista, con catál
 
 | Catálogo | Cesta |
 | --- | --- |
-| ![Catálogo de productos](src/media-bruto/img/portada-movil.png) | ![Cesta de la compra](src/img/readme/cesta.jpg) |
+| ![Catálogo de productos]() | ![Cesta de la compra](src/media-bruto/img/cesta.png) |
 
 <p align="center">
-  <img src="src/img/readme/movil.jpg" alt="Portada de VOID en móvil" width="260">
+  <img src="src/media-bruto/img/portada-movil.png" alt="Portada de VOID en móvil" width="260">
 </p>
 
 ## Tecnologías
