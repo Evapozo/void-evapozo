@@ -4,7 +4,19 @@ Maquetación *mobile-first* de una tienda online de moda minimalista, con catál
 
 **[Ver la demo en vivo](https://evapozo.github.io/void-storefront/src/html/index.html)**
 
+## Vista en escritorio
+
+La portada recibe al usuario con una imagen a pantalla completa y una cabecera transparente, con acceso directo a las categorías, el buscador, el perfil y la cesta.
+
 ![Portada de VOID en escritorio](src/media-bruto/img/portada.png)
+
+## Vista en móvil
+
+En pantallas pequeñas, la portada cambia a una imagen vertical y la navegación se simplifica en un menú lateral.
+
+<p align="center">
+  <img src="src/media-bruto/img/portada-movil.png" alt="Portada de VOID en móvil" width="220">
+</p>
 
 ## Funcionalidades
 
@@ -16,12 +28,16 @@ Maquetación *mobile-first* de una tienda online de moda minimalista, con catál
 - **Validación de formularios** en el inicio de sesión y la newsletter.
 - **Imagen adaptada a cada dispositivo** mediante `<picture>`.
 
-| Catálogo | Cesta |
-| --- | --- |
-| ![Catálogo de productos]() | ![Cesta de la compra](src/media-bruto/img/cesta.png) |
+### Catálogo
 
 <p align="center">
-  <img src="src/media-bruto/img/portada-movil.png" alt="Portada de VOID en móvil" width="260">
+  <img src="src/media-bruto/img/catalogo.jpg" alt="Catálogo de productos" width="600">
+</p>
+
+### Cesta de la compra
+
+<p align="center">
+  <img src="src/media-bruto/img/cesta.png" alt="Cesta de la compra" width="240">
 </p>
 
 ## Tecnologías
