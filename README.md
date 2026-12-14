@@ -1,61 +1,86 @@
-# VOID · Práctica de maquetación
+# VOID · E-commerce de moda urbana
 
-Plataforma de moda desarrollada con HTML5, Sass y Bootstrap 5.3 bajo arquitectura mobile-first. 
+Maquetación *mobile-first* de una tienda online de moda minimalista, con catálogo interactivo y cesta de la compra. Desarrollada con HTML5, Sass, Bootstrap 5.3 y JavaScript.
 
-El sitio aprovecha el sistema de rejilla y utilidades de Bootstrap para ofrecer una experiencia editorial, complementada con paneles Offcanvas nativos de Bootstrap tanto para el carrito de compras como para una interfaz de búsqueda interactiva con prendas sugeridas.
+**[Ver la demo en vivo](https://evapozo.github.io/void-storefront/src/html/index.html)**
 
-## Implementación Futura: Drop de Colección de Invierno
+![Portada de VOID en escritorio](src/media-bruto/img/portada.png)
 
-Como evolución prevista del proyecto, la pantalla principal (Home) está concebida para adaptarse al lanzamiento de un drop de temporada (Colección de Invierno). En el sector del fashion e-commerce, es habitual reconfigurar dinámicamente el escaparate principal de la tienda para destacar cápsulas o lanzamientos limitados. Para esta fase futura, se integrará el material audiovisual seleccionado (fotografía editorial, vídeo atmosférico y audio ambiental sutil) con el fin de jerarquizar el lanzamiento y reforzar la estética invernal de VOID.
+## Funcionalidades
+
+- **Catálogo generado con JavaScript** a partir de un array de datos, combinando productos, fotografía y vídeo.
+- **Galería por producto** para pasar entre varias fotos de cada prenda.
+- **Selector de talla** sobre la propia imagen, adaptado a ratón y a pantallas táctiles.
+- **Cesta lateral** para añadir, eliminar y cambiar cantidades, con subtotal y barra de progreso hasta el envío gratuito.
+- **Cabecera dinámica**, transparente sobre la portada y blanca al hacer scroll.
+- **Validación de formularios** en el inicio de sesión y la newsletter.
+- **Imagen adaptada a cada dispositivo** mediante `<picture>`.
+
+| Catálogo | Cesta |
+| --- | --- |
+| ![Catálogo de productos](src/media-bruto/img/portada-movil.png) | ![Cesta de la compra](src/img/readme/cesta.jpg) |
+
+<p align="center">
+  <img src="src/img/readme/movil.jpg" alt="Portada de VOID en móvil" width="260">
+</p>
+
+## Tecnologías
+
+| Área | Herramientas |
+| --- | --- |
+| Estructura | HTML5 semántico |
+| Estilos | Sass (SCSS), Bootstrap 5.3, Bootstrap Icons |
+| Interactividad | JavaScript (ES6+) y componentes de Bootstrap |
+| Diseño | UI Kit definido en Figma |
+
+## Decisiones de desarrollo
+
+- **Personalización de Bootstrap desde Sass:** colores, tipografía y bordes se redefinen mediante variables antes de importar el framework.
+- **Estilos organizados en parciales** para separar variables, botones, cabecera y productos.
+- **Accesibilidad:** etiquetas ARIA, textos para lectores de pantalla y avisos dinámicos en la cesta.
+- **Recursos optimizados:** imágenes en formato WebP y carga diferida en el catálogo.
+
+## Cómo ejecutarlo
+
+```bash
+git clone https://github.com/Evapozo/void-storefront.git
+cd void-evapozo
+```
+
+Abre `src/html/index.html` en el navegador. No requiere instalación.
+
+Para modificar los estilos, compila `src/scss/custom.scss` con la extensión **Live Sass Compiler** de VS Code (configuración incluida).
 
 ## Estructura
 
 ```
-void/
-├── .vscode/
-│   └── settings.json           → Configuración de Live Sass Compiler
-├── media-bruto/                → Recursos multimedia originales sin procesar
-│   ├── audio/
-│   ├── img/
-│   └── video/
-├── src/                        → Código fuente y recursos optimizados de producción
-│   ├── css/
-│   │   ├── custom.css          → CSS compilado desde Sass
-│   │   ├── bootstrap-icons.min.css → Bootstrap Icons local
-│   │   └── fonts/              → Fuentes de Bootstrap Icons
-│   ├── img/                    → Imágenes base y capturas de validación
-│   ├── js/
-│   │   ├── bootstrap.bundle.min.js
-│   │   └── script.js           → Validación de formularios + control de Offcanvas + cabecera dinámica
-│   ├── media/                  → Recursos multimedia optimizados para la web
-│   │   ├── audio/
-│   │   ├── img/
-│   │   └── video/
-│   ├── scss/
-│   │   ├── _variables.scss     → Colores, fuentes y bordes del UI Kit
-│   │   ├── _botones.scss       → Retoques planos de botones y marca
-│   │   ├── _header.scss        → Cabecera dinámica 
-│   │   ├── _offcanvas.scss     → Menú lateral de categoría
-│   │   ├── custom.scss         → Archivo principal que se compila
-│   │   └── bootstrap/          → Fuente SCSS local de Bootstrap 5.3.8
-│   ├── index.html              → Home: navbar, hero, categorías, newsletter, footer y paneles offcanvas
-│   └── login.html              → Acceso de usuario, formulario
-├── .gitignore
-├── LICENCIAS.md                → Documentación legal y atribución de recursos (CC0 / Dominio Público)
-└── README.md                   → Documentación del proyecto
+src/
+├── html/          Páginas: portada e inicio de sesión
+├── scss/          Estilos propios y Bootstrap
+├── css/           CSS compilado y fuentes de iconos
+├── js/            Catálogo, cesta, formularios y cabecera
+├── media/         Imágenes, vídeo y audio optimizados
+├── media-bruto/   Recursos originales
+└── img/           Imágenes de apoyo y capturas
 ```
 
-## Propiedad Intelectual
+## Alcance y próximos pasos
 
-Todos los recursos gráficos, audiovisuales y sonoros empleados cuentan con licencias libres (**Dominio Público / CC0** o equivalentes). El desglose completo de autores, fuentes y licencias se encuentra detallado en [`LICENCIAS.md`](./LICENCIAS.md).
+Es un proyecto de maquetación front-end: no tiene servidor, los formularios no envían datos, la cesta se vacía al recargar y el pago no está implementado.
 
-## Capturas de validación
+- [ ] Guardar la cesta con `localStorage`
+- [ ] Páginas de categoría y de producto
+- [ ] Buscador funcional
+- [ ] Lanzamiento de la colección de invierno, con vídeo y audio ambiental
 
-Validación de index.html:
-![Validación de index.html](src/img/readme/validacion-index.png)
+## Validación
 
-Validación de login.html:
-![Validación de login.html](src/img/readme/validacion-login.png)
+Capturas de validación: [portada](src/img/readme/validacion-index.png) · [inicio de sesión](src/img/readme/validacion-login.png) · [CSS](src/img/readme/validacion-css.png)
 
-Validación de custom.css:
-![Validación de custom.css](src/img/readme/validacion-css.png)
+## Créditos y licencias
+
+Fotografía y vídeo de Pexels, audio de Pixabay y logotipo generado con IA. El detalle de autores y licencias está en [LICENCIAS.md](LICENCIAS.md).
+
+---
+
+Proyecto desarrollado por [@Evapozo](https://github.com/Evapozo).
