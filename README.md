@@ -44,7 +44,7 @@ Maquetación *mobile-first* de una tienda online de moda minimalista, con catál
 
 ```bash
 git clone https://github.com/Evapozo/void-storefront.git
-cd void-evapozo
+cd void-storefront
 ```
 
 Abre `src/html/index.html` en el navegador. No requiere instalación.
