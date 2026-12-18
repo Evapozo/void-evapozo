@@ -8,9 +8,13 @@ Maquetación *mobile-first* de una tienda online de moda minimalista, con catál
 
 ## Vistas previas
 
-| Escritorio | Móvil |
-| :---: | :---: |
-| ![Portada de VOID en escritorio](src/media-bruto/img/portada.png) | <img src="src/media-bruto/img/portada-movil.png" alt="Portada de VOID en móvil" width="220"> |
+### Escritorio
+![Portada de VOID en escritorio](src/media-bruto/img/portada.png)
+
+### Móvil
+<p align="center">
+  <img src="src/media-bruto/img/portada-movil.png" alt="Portada de VOID en móvil" width="220">
+</p>
 
 La portada recibe al usuario con una imagen a pantalla completa y cabecera transparente con acceso a categorías, buscador, perfil y cesta. En pantallas pequeñas, la imagen cambia a formato vertical y la navegación se simplifica en un menú lateral.
 
@@ -26,11 +30,6 @@ La portada recibe al usuario con una imagen a pantalla completa y cabecera trans
 - **Validación de formularios:** en el inicio de sesión y la newsletter.
 - **Imágenes responsivas:** adaptadas a cada dispositivo mediante `<picture>`.
 
-<p align="center">
-  <img src="src/media-bruto/img/catalogo.jpg" alt="Catálogo de productos" width="580">
-    
-  <img src="src/media-bruto/img/cesta.png" alt="Cesta de la compra" width="220">
-</p>
 
 ---
 
