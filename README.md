@@ -2,45 +2,50 @@
 
 Maquetación *mobile-first* de una tienda online de moda minimalista, con catálogo interactivo y cesta de la compra. Desarrollada con HTML5, Sass, Bootstrap 5.3 y JavaScript.
 
-**[Ver la demo en vivo](https://evapozo.github.io/void-storefront/src/html/index.html)**
+**[Ver la demo en vivo](https://evapozo.github.io/void-storefront/src/html/index.html)** · **[Reporte de testing](TESTING.md)** · **[Licencias](LICENCIAS.md)**
 
-## Vista en escritorio
+---
 
-La portada recibe al usuario con una imagen a pantalla completa y una cabecera transparente, con acceso directo a las categorías, el buscador, el perfil y la cesta.
+## Vistas previas
 
-![Portada de VOID en escritorio](src/media-bruto/img/portada.png)
+| Escritorio | Móvil |
+| :---: | :---: |
+| ![Portada de VOID en escritorio](src/media-bruto/img/portada.png) | <img src="src/media-bruto/img/portada-movil.png" alt="Portada de VOID en móvil" width="220"> |
 
-## Vista en móvil
+La portada recibe al usuario con una imagen a pantalla completa y cabecera transparente con acceso a categorías, buscador, perfil y cesta. En pantallas pequeñas, la imagen cambia a formato vertical y la navegación se simplifica en un menú lateral.
 
-En pantallas pequeñas, la portada cambia a una imagen vertical y la navegación se simplifica en un menú lateral.
-
-<p align="center">
-  <img src="src/media-bruto/img/portada-movil.png" alt="Portada de VOID en móvil" width="220">
-</p>
+---
 
 ## Funcionalidades
 
-- **Catálogo generado con JavaScript** a partir de un array de datos, combinando productos, fotografía y vídeo.
-- **Galería por producto** para pasar entre varias fotos de cada prenda.
-- **Selector de talla** sobre la propia imagen, adaptado a ratón y a pantallas táctiles.
-- **Cesta lateral** para añadir, eliminar y cambiar cantidades, con subtotal y barra de progreso hasta el envío gratuito.
-- **Cabecera dinámica**, transparente sobre la portada y blanca al hacer scroll.
-- **Validación de formularios** en el inicio de sesión y la newsletter.
-- **Imagen adaptada a cada dispositivo** mediante `<picture>`.
-
-### Catálogo
+- **Catálogo dinámico (JS):** generado a partir de un array de datos, combinando productos, fotografía y vídeo.
+- **Galería por producto:** permite alternar entre varias fotos de cada prenda.
+- **Selector de talla:** integrado sobre la propia imagen y adaptado a ratón y pantallas táctiles.
+- **Cesta lateral:** añadir, eliminar y modificar cantidades, con subtotal y barra de progreso hasta el envío gratuito.
+- **Cabecera dinámica:** transparente sobre la portada y blanca al hacer scroll.
+- **Validación de formularios:** en el inicio de sesión y la newsletter.
+- **Imágenes responsivas:** adaptadas a cada dispositivo mediante `<picture>`.
 
 <p align="center">
-  <img src="src/media-bruto/img/catalogo.jpg" alt="Catálogo de productos" width="600">
+  <img src="src/media-bruto/img/catalogo.jpg" alt="Catálogo de productos" width="580">
+    
+  <img src="src/media-bruto/img/cesta.png" alt="Cesta de la compra" width="220">
 </p>
 
-### Cesta de la compra
+---
 
-<p align="center">
-  <img src="src/media-bruto/img/cesta.png" alt="Cesta de la compra" width="240">
-</p>
+## Multimedia y requisitos técnicos
 
-## Tecnologías
+- **Imágenes responsivas:** uso de `<picture>` con `.webp` (incluyendo *media query* en el hero para escritorio/móvil) y respaldo `.jpg` en las imágenes estáticas (`index.html`).
+- **Audio y vídeo:** vídeo de campaña integrado en la rejilla dinámica (`productos.js`) con soporte `.webm` / `.mp4`, y audio ambiental (`<audio controls>`) con `.ogg` / `.mp3` en control manual sin *autoplay* invasivo.
+- **Testeo multi-dispositivo y repositorio:** pruebas cross-browser/cross-device documentadas en [TESTING.md](TESTING.md) y recursos centralizados en la carpeta `/media/`.
+
+> **¿Por qué no se incluye `controls` en el vídeo de la rejilla?**
+> El vídeo funciona como un **escaparate ambiental en bucle** (`autoplay`, `muted`, `loop`, `playsinline`) dentro del catálogo. Ocultar los controles nativos mantiene la estética minimalista de la marca, evita tapar el encuadre y previene clics accidentales sobre las tarjetas en móvil y escritorio.
+
+---
+
+## Tecnologías y decisiones de desarrollo
 
 | Área | Herramientas |
 | --- | --- |
@@ -49,27 +54,16 @@ En pantallas pequeñas, la portada cambia a una imagen vertical y la navegación
 | Interactividad | JavaScript (ES6+) y componentes de Bootstrap |
 | Diseño | UI Kit definido en Figma |
 
-## Decisiones de desarrollo
-
-- **Personalización de Bootstrap desde Sass:** colores, tipografía y bordes se redefinen mediante variables antes de importar el framework.
-- **Estilos organizados en parciales** para separar variables, botones, cabecera y productos.
+- **Personalización de Bootstrap desde Sass:** colores, tipografía y bordes redefinidos mediante variables antes de importar el framework.
+- **Estilos organizados en parciales:** separación modular de variables, botones, cabecera y productos.
 - **Accesibilidad:** etiquetas ARIA, textos para lectores de pantalla y avisos dinámicos en la cesta.
-- **Recursos optimizados:** imágenes en formato WebP y carga diferida en el catálogo.
+- **Optimización de recursos:** imágenes en formato WebP y carga diferida (*lazy loading*) en el catálogo.
 
-## Cómo ejecutarlo
+---
 
-```bash
-git clone https://github.com/Evapozo/void-storefront.git
-cd void-storefront
-```
+## Estructura del proyecto
 
-Abre `src/html/index.html` en el navegador. No requiere instalación.
-
-Para modificar los estilos, compila `src/scss/custom.scss` con la extensión **Live Sass Compiler** de VS Code (configuración incluida).
-
-## Estructura
-
-```
+```text
 src/
 ├── html/          Páginas: portada e inicio de sesión
 ├── scss/          Estilos propios y Bootstrap
@@ -78,25 +72,3 @@ src/
 ├── media/         Imágenes, vídeo y audio optimizados
 ├── media-bruto/   Recursos originales
 └── img/           Imágenes de apoyo y capturas
-```
-
-## Alcance y próximos pasos
-
-Es un proyecto de maquetación front-end: no tiene servidor, los formularios no envían datos, la cesta se vacía al recargar y el pago no está implementado.
-
-- [ ] Guardar la cesta con `localStorage`
-- [ ] Páginas de categoría y de producto
-- [ ] Buscador funcional
-- [ ] Lanzamiento de la colección de invierno, con vídeo y audio ambiental
-
-## Validación
-
-Capturas de validación: [portada](src/img/readme/validacion-index.png) · [inicio de sesión](src/img/readme/validacion-login.png) · [CSS](src/img/readme/validacion-css.png)
-
-## Créditos y licencias
-
-Fotografía y vídeo de Pexels, audio de Pixabay y logotipo generado con IA. El detalle de autores y licencias está en [LICENCIAS.md](LICENCIAS.md).
-
----
-
-Proyecto desarrollado por [@Evapozo](https://github.com/Evapozo).

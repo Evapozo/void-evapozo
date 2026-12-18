@@ -17,8 +17,8 @@ $tablet: 800px;
   }
 
   * {
-    box-sizing: border-box;
-    margin: 0;
+    box-sizing: border-box; // Incluye padding y borde en el ancho total
+    margin: 0; // Quita márgenes por defecto
   }
 
   h2 {
@@ -30,7 +30,7 @@ $tablet: 800px;
 .rejilla {
   display: grid;
   grid-template-columns: repeat(5, 1fr); // 5 columnas en escritorio
-  gap: 8px; // Separación pequeña entre elementos
+  gap: 8px; // Separación entre elementos
 
   @media (max-width: $tablet) {
     grid-template-columns: repeat(2, 1fr); // 2 columnas en móvil/tablet
@@ -153,6 +153,16 @@ $tablet: 800px;
       color: $color-fondo;
     }
   }
+
+  // Ajuste para accesorios con talla única en escritorio
+  button[data-talla="ONE SIZE"] {
+    flex: 0 0 auto;
+    min-width: 88px;
+    padding-inline: 12px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
 }
 
 // Botón "+" para abrir tallas en pantallas táctiles
@@ -183,7 +193,7 @@ $tablet: 800px;
   }
 }
 
-// Móvil / táctil: barra de tallas compacta en una sola fila (sin tapar la foto)
+// Móvil / táctil: barra compacta en una sola fila encima del botón "+"
 @media (hover: none), (max-width: $tablet) {
   .mas {
     display: block; // Muestra el botón "+"
@@ -205,6 +215,13 @@ $tablet: 800px;
       padding: 4px 2px;
       font-size: 11px; // Texto pequeño para que quepan todas
       line-height: 1;
+    }
+
+    // Ajuste para accesorios con talla única en móvil
+    button[data-talla="ONE SIZE"] {
+      flex: 0 0 auto;
+      min-width: 76px;
+      padding-inline: 8px;
     }
   }
 

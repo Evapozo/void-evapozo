@@ -93,5 +93,46 @@ function configurarOffcanvas() {
     });
   }
 }
+document.addEventListener("DOMContentLoaded", () => {
+  const audio = document.getElementById("audioAmbiente");
+  const popup = document.getElementById("popupAudio");
+  const texto = document.getElementById("popupAudioTexto");
+  const btnActivar = document.getElementById("btnActivarAudio");
+  const btnApagar = document.getElementById("btnApagarAudio");
+  if (!audio || !popup) return;
+
+  let silenciadoManual = false;
+
+  const mostrarPopup = (bloqueado) => {
+    popup.classList.remove("d-none");
+    texto.textContent = bloqueado
+      ? "El navegador bloqueó el audio automático."
+      : "Sonido de invierno reproduciéndose.";
+    btnActivar.classList.toggle("d-none", !bloqueado);
+  };
+
+  audio.play().then(() => {
+    mostrarPopup(false);
+  }).catch(() => {
+    mostrarPopup(true);
+    const alInteractuar = () => {
+      if (silenciadoManual) return;
+      audio.play().then(() => mostrarPopup(false)).catch(() => { });
+    };
+    document.addEventListener("pointerdown", alInteractuar, { once: true });
+  });
+
+  btnActivar.addEventListener("click", () => {
+    silenciadoManual = false;
+    audio.play().then(() => mostrarPopup(false)).catch(() => { });
+  });
+
+  btnApagar.addEventListener("click", () => {
+    silenciadoManual = true;
+    audio.pause();
+    audio.currentTime = 0;
+    popup.classList.add("d-none");
+  });
+});
 configurarValidacion();
 configurarOffcanvas();

@@ -19,16 +19,14 @@
        Iconos: Bootstrap Icons v1.13.2 (https://icons.getbootstrap.com/) · licencia MIT.
        ============================================================ -->
     <header class="fixed-top w-100">
-    <div class="barra-anuncio text-center text-uppercase text-white">
-        Pide antes del 21 dic y llega en Navidad
-    </div>
-    
+        <div class="barra-anuncio text-center text-uppercase text-white">
+            Pide antes del 21 dic y llega en Navidad
+        </div>
+
         <nav class="navbar py-3 py-lg-4" aria-label="Barra de navegación principal">
             <div class="container-fluid px-3 px-lg-4 position-relative">
 
                 <!-- Zona izquierda: menú móvil + categorías de escritorio -->
-                <!-- El botón hamburguesa abre el menú lateral (Offcanvas) 
-                  en todas las resoluciones, complementado en el escritorio por accesos directos Mujer/Hombre. -->
                 <div class="d-flex align-items-center gap-3">
                     <button class="btn btn-link p-0 header-btn" type="button" data-bs-toggle="offcanvas"
                         data-bs-target="#menuOffcanvas" aria-controls="menuOffcanvas" aria-label="Abrir menú">
@@ -62,7 +60,8 @@
                             <li><a class="dropdown-item small" href="#">Reino Unido · GBP</a></li>
                         </ul>
                     </div>
-                    <!--boton de busqueda que abre el overlay de busqueda-->
+
+                    <!-- Botón de búsqueda que abre el overlay de búsqueda -->
                     <button class="btn btn-link p-0 header-btn" type="button" data-bs-toggle="offcanvas"
                         data-bs-target="#searchOverlay" aria-controls="searchOverlay" aria-label="Buscar">
                         <i class="bi bi-search fs-5 lh-1" aria-hidden="true"></i>
@@ -71,15 +70,15 @@
                     <a class="header-link d-inline-flex align-items-center" href="login.html" aria-label="Mi perfil">
                         <i class="bi bi-person fs-5 lh-1" aria-hidden="true"></i>
                     </a>
-                    <!-- Botón del carrito -->
-                    <!-- el contenido del carrito es estático para la maquetación -->
+
+                    <!-- Botón del carrito (el contador lo actualiza productos.js) -->
                     <button class="btn btn-link position-relative p-0 header-btn" type="button"
                         data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas"
-                        aria-label="Abrir cesta de la compra, 2 productos">
+                        aria-label="Abrir cesta de la compra, 0 productos">
                         <i class="bi bi-bag fs-5 lh-1" aria-hidden="true"></i>
                         <span id="contador"
                             class="position-absolute top-0 start-100 translate-middle badge rounded-pill header-cart-badge">
-                            2
+                            0
                         </span>
                     </button>
                 </div>
@@ -93,42 +92,73 @@
         <h1 class="visually-hidden">VOID · Moda urbana minimalista</h1>
 
         <!-- ============================================================
-        HERO · Imagen inicial en pantalla completa, videos e imagenes de diferentes tamaños
-        y un solo boton para enlace a las novedades
-        Móvil: imagen reescalada a movil o cambio de imagen con botones y texto centrados.
-        <script> src "" defer </script>
-        ============================================================ -->
+           HERO · Imagen inicial en pantalla completa con <picture>
+           Escritorio: hero.webp (con respaldo si existe). Móvil: snow1.webp.
+           ============================================================ -->
         <section aria-label="Colección de invierno" class="position-relative vh-100 overflow-hidden">
             <picture class="d-block w-100 h-100">
-                <!-- Escritorio (768px o más): imagen horizontal -->
-                <source media="(min-width: 768px)" srcset="../media/img/hero.webp 1x">
+                <!-- Escritorio (768px o más): WebP primero, luego fallback JPG -->
+                <source media="(min-width: 768px)" srcset="../media/img/hero.webp 1x" type="image/webp">
+                <source media="(min-width: 768px)" srcset="../media/img/hero.jpg 1x" type="image/jpeg">
 
-                <!-- Móvil (menos de 768px): imagen vertical -->
-                <img src="../media/img/snow1.webp" srcset="../media/img/snow1.webp 1x" sizes="100vw"
-                    fetchpriority="high" decoding="async" class="w-100 h-100 object-fit-cover"
-                    alt="Conjunto de montaña VOID">
+                <!-- Móvil (menos de 768px): WebP primero, luego fallback JPG en img -->
+                <source srcset="../media/img/snow1.webp 1x" type="image/webp">
+                <img src="../media/img/hero_movil.jpg" fetchpriority="high" decoding="async"
+                    class="w-100 h-100 object-fit-cover" alt="Conjunto de montaña VOID">
             </picture>
 
-            <a href="#colecciones-novedades"
+            <a href="#novedades"
                 class="btn btn-light position-absolute bottom-0 start-50 translate-middle-x mb-5 px-5 py-3 z-2">
                 shop now
             </a>
         </section>
 
         <!-- ============================================================
-         NOVEDADES
-         Panel de novedades con imagenes y videos.
-         ============================================================ -->
+           NOVEDADES
+           Rejilla dinámica (#rejilla) + vídeo de campaña + audio opcional.
+           ============================================================ -->
         <section id="novedades">
             <h2>Novedades</h2>
             <div class="rejilla" id="rejilla"></div>
+
+            <!-- Vídeo de campaña con formatos alternativos y controles para la demo 
+            <div class="mt-4 px-2">
+                <video controls playsinline preload="metadata" class="w-100"
+                    aria-label="Vídeo de la campaña de invierno">
+                    <source src="../media/video/video1.webm" type="video/webm">
+                    <source src="../media/video/video1.mp4" type="video/mp4">
+                    Tu navegador no permite reproducir este vídeo.
+                </video>
+            </div>-->
+
+            <!-- Audio ambiental activado por el usuario -->
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mt-4 px-2 py-3 border-top"
+                aria-labelledby="audio-titulo">
+                <div>
+                    <h3 id="audio-titulo" class="h6 mb-1">Sonido de invierno</h3>
+                    <p class="small text-secondary mb-0">Ambiente de nieve</p>
+                </div>
+                <audio id="audioAmbiente" controls loop preload="metadata" aria-labelledby="audio-titulo">
+                    <source src="../media/audio/walking-in-snow-1-.mp3" type="audio/mpeg">
+                    Tu navegador no permite reproducir este audio.
+                </audio>
+            </div>
+
+            <!-- Pop-up sencillo para apagar (o activar si el navegador bloqueó el autoplay) -->
+            <div id="popupAudio" class="position-fixed bottom-0 end-0 m-3 p-3 bg-dark text-white shadow d-none"
+                style="z-index: 1080; max-width: 300px;" role="status" aria-live="polite">
+                <p class="small mb-2" id="popupAudioTexto">Sonido de invierno activado.</p>
+                <div class="d-flex gap-2">
+                    <button type="button" id="btnActivarAudio" class="btn btn-sm btn-light d-none">Activar</button>
+                    <button type="button" id="btnApagarAudio" class="btn btn-sm btn-outline-light">Apagar audio</button>
+                </div>
+            </div>
         </section>
 
-
         <!-- ============================================================
-         NEWSLETTER
-         Formulario validado desde js/script.js
-         ============================================================ -->
+           NEWSLETTER
+           Formulario validado desde js/script.js
+           ============================================================ -->
         <section id="newsletter" class="bg-white py-5">
             <div class="container py-4 py-lg-5">
                 <div class="row justify-content-center text-center">
@@ -151,8 +181,7 @@
                             </div>
 
                             <div class="col-12 col-sm-4 d-grid">
-                                <button type="submit" class="btn btn-dark btn-sm">Suscribirme
-                                </button>
+                                <button type="submit" class="btn btn-dark btn-sm">Suscribirme</button>
                             </div>
 
                             <!-- Contenedor del mensaje de validación -->
@@ -226,7 +255,7 @@
 
         <div class="offcanvas-body d-flex flex-column p-4">
 
-            <!-- Pestañas Hombre / Mujer con nav tabs pills de Bootstrap-->
+            <!-- Pestañas Hombre / Mujer con nav tabs pills de Bootstrap -->
             <ul class="nav nav-pills nav-fill gap-2 mb-4" id="pills-tab" role="tablist">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active text-uppercase tracking-wide rounded-0 py-2" id="pills-mujer-tab"
@@ -254,7 +283,6 @@
                             Mujer</a>
                         <a class="nav-link px-0 text-dark text-uppercase small tracking-wide"
                             href="#coleccion-mujer">Colección</a>
-                        <!--Subcategorias dentro de colección-->
                         <div class="d-flex flex-column gap-0 ps-3 border-start">
                             <a class="nav-link px-0 text-secondary small tracking-wide"
                                 href="#camisetas-mujer">Camisetas</a>
@@ -270,11 +298,8 @@
                         </div>
                         <a class="nav-link px-0 text-secondary text-uppercase small tracking-wide"
                             href="#novedades-mujer">Novedades</a>
-                        <!--Bootstrap para ver el texto rojo-->
                         <a class="nav-link px-0 text-danger text-uppercase small tracking-wide"
-                            href="#promociones-mujer">
-                            Promociones
-                        </a>
+                            href="#promociones-mujer">Promociones</a>
                     </nav>
                 </div>
 
@@ -301,9 +326,7 @@
                         <a class="nav-link px-0 text-secondary text-uppercase small tracking-wide"
                             href="#novedades-hombre">Novedades</a>
                         <a class="nav-link px-0 text-danger text-uppercase small tracking-wide"
-                            href="#promociones-hombre">
-                            Promociones
-                        </a>
+                            href="#promociones-hombre">Promociones</a>
                     </nav>
                 </div>
             </div>
@@ -313,13 +336,13 @@
 
     <!-- ============================================================
        OFF CANVAS · CARRITO LATERAL
-       Incluye dos productos estáticos y el total de la compra.
+       Lo rellena dinámicamente productos.js.
        ============================================================ -->
-
     <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartTitulo">
         <div class="offcanvas-header border-bottom">
-            <h2 class="offcanvas-title fs-5" id="cartTitulo">Tu cesta <span id="cesta-cantidad"
-                    class="text-secondary">(0)</span></h2>
+            <h2 class="offcanvas-title fs-5" id="cartTitulo">
+                Tu cesta <span id="cesta-cantidad" class="text-secondary">(0)</span>
+            </h2>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
         </div>
 
@@ -328,7 +351,6 @@
                 <span id="envio-mensaje" aria-live="polite"></span>
                 <progress id="envio-barra" max="100" value="0" aria-label="Progreso hasta el envío gratuito"></progress>
             </div>
-            <!-- Solo los productos: lo rellena productos.js -->
             <div id="cesta-lista"></div>
         </div>
 
@@ -344,24 +366,21 @@
                 data-bs-dismiss="offcanvas">Seguir comprando</button>
         </div>
     </div>
+
     <!-- ============================================================
-     OVERLAY DE BÚSQUEDA con Bootstrap
-     ============================================================ -->
-    <!--he usado aside, considero que podría ser div-->
+       OVERLAY DE BÚSQUEDA con Bootstrap
+       ============================================================ -->
     <aside class="offcanvas offcanvas-top vh-100 bg-white" tabindex="-1" id="searchOverlay"
         aria-labelledby="searchOverlayLabel">
 
-        <!-- Cabecera del buscador: Marca y X para cerrar -->
         <div class="container-fluid px-4 py-3 border-bottom d-flex justify-content-between align-items-center">
             <span class="fs-5 fw-bold tracking-wide text-uppercase" id="searchOverlayLabel">VOID</span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar búsqueda"></button>
         </div>
 
-        <!-- Cuerpo: Todo dentro del mismo contenedor centrado a 1100px -->
         <div class="offcanvas-body d-flex flex-column align-items-center pt-4 px-3">
             <div class="w-100" style="max-width: 1100px;">
 
-                <!-- Barra de búsqueda -->
                 <form action="#" method="get" class="mb-3">
                     <div class="input-group border-bottom border-dark pb-2">
                         <input type="search" class="form-control border-0 shadow-none px-0 fs-4 text-dark"
@@ -372,7 +391,6 @@
                     </div>
                 </form>
 
-                <!-- Términos sugeridos -->
                 <div class="d-flex flex-wrap gap-2 text-uppercase small text-secondary mb-4">
                     <span class="fw-bold text-dark me-2">Tendencias:</span>
                     <a href="#camisetas" class="text-decoration-none text-secondary">Camisetas</a>
@@ -384,60 +402,67 @@
                     <a href="#bolsos" class="text-decoration-none text-secondary">Bolsos</a>
                 </div>
 
-                <!-- Título alineado con el ancho de las tarjetas -->
                 <h2 class="fs-6 text-uppercase tracking-wide text-secondary mb-3">Prendas populares</h2>
 
-                <!-- 4 tarjetas en una sola fila  -->
+                <!-- 4 tarjetas usando <picture> con WebP y fallback JPG -->
                 <div class="row row-cols-2 row-cols-md-4 g-3 g-md-4">
 
-                    <!-- Prenda 1: Bolso -->
                     <div class="col">
-                        <a href="#bolso"
+                        <a href="#novedades"
                             class="text-decoration-none text-dark d-block card border-0 h-100 bg-transparent">
-                            <img src="img/bolso.jpg" alt="Bolso" class="w-100 object-fit-cover mb-2"
-                                style="aspect-ratio: 3/4;" loading="lazy">
+                            <picture class="d-block mb-2">
+                                <source srcset="../media/img/bufanda1.webp 1x" type="image/webp">
+                                <img src="../media/img/bufanda1.jpg" alt="Bufanda" class="w-100 object-fit-cover"
+                                    style="aspect-ratio: 3/4;" loading="lazy">
+                            </picture>
                             <div class="card-body p-0">
-                                <h3 class="h6 mb-1 text-truncate">Bolso</h3>
-                                <p class="small text-secondary mb-0">49,00 €</p>
+                                <h3 class="h6 mb-1 text-truncate">Bufanda</h3>
+                                <p class="small text-secondary mb-0">159,00 €</p>
                             </div>
                         </a>
                     </div>
 
-                    <!-- Prenda 2: Pantalón Cargo -->
                     <div class="col">
-                        <a href="#cargo"
+                        <a href="#novedades"
                             class="text-decoration-none text-dark d-block card border-0 h-100 bg-transparent">
-                            <img src="img/cargo.jpg" alt="Pantalón Cargo" class="w-100 object-fit-cover mb-2"
-                                style="aspect-ratio: 3/4;" loading="lazy">
+                            <picture class="d-block mb-2">
+                                <source srcset="../media/img/gafas_rojas.webp 1x" type="image/webp">
+                                <img src="../media/img/gafas_rojas.jpg" alt="Gafas de Ski Rojas"
+                                    class="w-100 object-fit-cover" style="aspect-ratio: 3/4;" loading="lazy">
+                            </picture>
                             <div class="card-body p-0">
-                                <h3 class="h6 mb-1 text-truncate">Pantalón Cargo</h3>
-                                <p class="small text-secondary mb-0">50,00 €</p>
+                                <h3 class="h6 mb-1 text-truncate">Gafas de Ski Rojas</h3>
+                                <p class="small text-secondary mb-0">69,00 €</p>
                             </div>
                         </a>
                     </div>
 
-                    <!-- Prenda 3: Jogger -->
                     <div class="col">
-                        <a href="#jogger"
+                        <a href="#novedades"
                             class="text-decoration-none text-dark d-block card border-0 h-100 bg-transparent">
-                            <img src="img/jogger.jpg" alt="Jogger" class="w-100 object-fit-cover mb-2"
-                                style="aspect-ratio: 3/4;" loading="lazy">
+                            <picture class="d-block mb-2">
+                                <source srcset="../media/img/pantalon_b2.webp 1x" type="image/webp">
+                                <img src="../media/img/pantalon_b2.jpg" alt="Pantalón Técnico"
+                                    class="w-100 object-fit-cover" style="aspect-ratio: 3/4;" loading="lazy">
+                            </picture>
                             <div class="card-body p-0">
-                                <h3 class="h6 mb-1 text-truncate">Jogger</h3>
-                                <p class="small text-secondary mb-0">39,00 €</p>
+                                <h3 class="h6 mb-1 text-truncate">Pantalón Técnico</h3>
+                                <p class="small text-secondary mb-0">55,00 €</p>
                             </div>
                         </a>
                     </div>
 
-                    <!-- Prenda 4: Abrigo -->
                     <div class="col">
-                        <a href="#abrigo"
+                        <a href="#novedades"
                             class="text-decoration-none text-dark d-block card border-0 h-100 bg-transparent">
-                            <img src="img/abrigo.jpg" alt="Abrigo" class="w-100 object-fit-cover mb-2"
-                                style="aspect-ratio: 3/4;" loading="lazy">
+                            <picture class="d-block mb-2">
+                                <source srcset="../media/img/pantalon2.webp 1x" type="image/webp">
+                                <img src="../media/img/pantalon2.jpg" alt="Pantalón Técnico"
+                                    class="w-100 object-fit-cover" style="aspect-ratio: 3/4;" loading="lazy">
+                            </picture>
                             <div class="card-body p-0">
-                                <h3 class="h6 mb-1 text-truncate">Abrigo</h3>
-                                <p class="small text-secondary mb-0">70,00 €</p>
+                                <h3 class="h6 mb-1 text-truncate">Pantalón Técnico</h3>
+                                <p class="small text-secondary mb-0">69,00 €</p>
                             </div>
                         </a>
                     </div>
