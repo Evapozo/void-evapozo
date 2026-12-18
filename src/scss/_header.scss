@@ -11,6 +11,18 @@ header.fixed-top {
   border-bottom: 1px solid transparent;
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 
+  // Barra de anuncios roja encima del menú
+  .barra-anuncio {
+    padding: 8px 12px;
+    background-color: #c4000f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    max-height: 40px;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
   .navbar {
 
     .navbar-brand,
@@ -34,6 +46,13 @@ header.fixed-top {
     background-color: #ffffff;
     border-color: #e5e5e5;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+    // La barra se pliega y solo queda el menú blanco
+    .barra-anuncio {
+      max-height: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
 
     .navbar {
 

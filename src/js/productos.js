@@ -1,27 +1,63 @@
 const elementos = [
   // Fila 1
-  { tipo: "prenda", nombre: "Chaqueta Tecnica Negra", precio: 159, archivo: "../media/img/snow1.webp",
-    fotos: ["../media/img/snow2.webp", "../media/img/snow5.webp"] },
-  { tipo: "prenda", nombre: "Chaqueta Tecnica Blanca", precio: 159, archivo: "../media/img/snow7.2.webp",
-    fotos: ["../media/img/snow7.webp", "../media/img/snow6.webp"] },
+    {
+    tipo: "prenda", nombre: "Chaqueta Tecnica Negra", precio: 159,
+    colores: [
+      { nombre: "Negro", hex: "#111111", archivo: "../media/img/snow1.webp",
+        fotos: ["../media/img/snow2.webp", "../media/img/snow5.webp"] },
+      { nombre: "Blanco", hex: "#f2f2f2", archivo: "../media/img/snow7.2.webp",
+        fotos: ["../media/img/snow7.webp", "../media/img/snow6.webp"] }
+    ]
+  },
+  {
+    tipo: "prenda", nombre: "Chaqueta Tecnica Blanca", precio: 159,
+    colores: [
+      { nombre: "Blanco", hex: "#f2f2f2", archivo: "../media/img/snow7.2.webp",
+        fotos: ["../media/img/snow7.webp", "../media/img/snow6.webp"] }
+    ]
+  },
   { tipo: "media", archivo: "../media/img/snow6.webp", descripcion: "Detalle de la chaqueta" },
-  { tipo: "prenda", nombre: "Gafas de Ski", precio: 55, archivo: "../media/img/glasses.webp",
-    fotos: ["../media-bruto/img/glasses2.jpeg", "../media/img/snow7.webp"] },
+  { tipo: "media", archivo: "../media/img/snow7.webp", descripcion: "Modelo en el campo", grande: true },
+  {
+    tipo: "prenda", nombre: "Gafas de Ski", precio: 55, archivo: "../media/img/glasses.webp",
+    fotos: ["../media-bruto/img/glasses2.jpeg", "../media/img/snow7.webp"]
+  },
   // Fila 2
-  { tipo: "media", archivo: "../media/img/sudaderas.jpg", descripcion: "Sudaderas negra y granate" },
-  { tipo: "prenda", nombre: "Sudadera Negra", precio: 69, archivo: "../media/img/snow3.webp", nuevo: true,
-    fotos: ["../media/img/snow4.webp", "../media/img/snow1.webp"] },
-  { tipo: "prenda", nombre: "Pantalon Tecnico", precio: 69, archivo: "../media/img/snow4.webp", nuevo: true,
-    fotos: ["../media/img/snow5.webp", "../media/img/snow3.webp"] },
-  { tipo: "prenda", nombre: "Chaqueta Tecnica", precio: 55, archivo: "../media/img/snow5.webp",
-    fotos: ["../media/img/snow7.webp", "../media/img/snow2.webp"] },
-  // Fila 3
+  { tipo: "media", archivo: "../media-bruto/img/chaqueta_b1.jpeg", descripcion: "Sudaderas negra y granate" },
+  {
+    tipo: "prenda", nombre: "Sudadera Negra", precio: 69, archivo: "../media/img/snow3.webp", nuevo: true,
+    fotos: ["../media/img/snow4.webp", "../media-bruto/img/chaqueta_b1.jpeg"]
+  },
+  {
+    tipo: "prenda", nombre: "Pantalon Tecnico", precio: 69, archivo: "../media/img/snow4.webp", nuevo: true,
+    fotos: ["../media/img/snow5.webp", "../media/img/snow3.webp"]
+  },
+  {
+    tipo: "prenda", nombre: "Chaqueta Tecnica", precio: 55, archivo: "../media/img/snow5.webp",
+    fotos: ["../media/img/snow7.webp", "../media/img/snow2.webp"]
+  },
   { tipo: "media", archivo: "../media/video/video1.mp4", descripcion: "Vídeo de la campaña de invierno", grande: true },
-  { tipo: "media", archivo: "../media/img/snow7.webp", descripcion: "Modelo en el campo", grande: true }
+  {
+    tipo: "prenda", nombre: "Gorro de Lana", precio: 25, archivo: "../media/img/snow2.webp",
+    fotos: ["../media/img/snow3.webp", "../media/img/snow4.webp"]
+  },
+  {
+    tipo: "prenda", nombre: "Guantes de Invierno", precio: 35, archivo: "../media/img/snow1.webp",
+    fotos: ["../media/img/snow5.webp", "../media/img/snow6.webp"]
+  },
+  {
+    tipo: "prenda", nombre: "Pantalon Tecnico Azul", precio: 69, archivo: "../media/img/snow7.webp",
+    fotos: ["../media/img/snow1.webp", "../media/img/snow3.webp"]
+  },
 ];
 
-const tallas = ["XS", "S", "M", "L", "XL", "XXL"];
+const tallas = ["XS", "S", "M", "L", "XL"];
 const cesta = [];
+// Fotos de una prenda; si tiene colores, las del color elegido
+function fotosDe(prenda, color = 0) {
+  const origen = prenda.colores ? prenda.colores[color] : prenda;
+  return [origen.archivo, ...(origen.fotos || [])];
+}
 
 const rejilla = document.getElementById("rejilla");
 const contador = document.getElementById("contador");
@@ -43,7 +79,15 @@ function crearTarjeta(item) {
     .map(talla => `<button type="button" data-nombre="${item.nombre}" data-talla="${talla}">${talla}</button>`)
     .join("");
 
-  const flechas = item.fotos ? `
+  // Si la prenda tiene colores, se empieza con el primero
+  const principal = item.colores ? item.colores[0] : item;
+
+  const colores = item.colores ? `
+      <div class="colores" role="group" aria-label="Colores de ${item.nombre}">
+        ${item.colores.map((color, i) => `<button type="button" class="color${i === 0 ? " activo" : ""}" data-color="${i}" style="--color:${color.hex}" aria-label="${color.nombre}" aria-pressed="${i === 0}"></button>`).join("")}
+      </div>` : "";
+
+  const flechas = principal.fotos ? `
         <button type="button" class="flecha anterior" data-mover="-1" aria-label="Foto anterior de ${item.nombre}">&lt;</button>
         <button type="button" class="flecha siguiente" data-mover="1" aria-label="Foto siguiente de ${item.nombre}">&gt;</button>` : "";
 
@@ -51,7 +95,7 @@ function crearTarjeta(item) {
     <article>
       <div class="foto" data-nombre="${item.nombre}">
         ${item.nuevo ? '<span class="etiqueta">New in</span>' : ""}
-        ${crearMedia(item.archivo, item.nombre)}
+        ${crearMedia(principal.archivo, item.nombre)}
         ${flechas}
         <div class="tallas">${botones}</div>
         <button type="button" class="mas" aria-label="Ver tallas de ${item.nombre}" aria-expanded="false">+</button>
@@ -59,7 +103,7 @@ function crearTarjeta(item) {
       <div class="info">
         <h3>${item.nombre}</h3>
         <p>${item.precio.toFixed(2).replace(".", ",")} €</p>
-      </div>
+      </div>${colores}
     </article>`;
 }
 
@@ -87,7 +131,7 @@ function pintarCesta() {
       <div>
         <p class="nombre">${prenda.nombre}</p>
         <p class="precio">${formatearPrecio(prenda.precio)}</p>
-        <p class="talla">Talla ${prenda.talla}</p>
+        <p class="talla">Talla ${prenda.talla}${prenda.color ? " · " + prenda.color : ""}</p>
         <div class="controles">
           <div class="cantidad" role="group" aria-label="Cantidad de ${prenda.nombre}">
             <button type="button" data-cambio="-1" data-posicion="${posicion}"
@@ -124,6 +168,22 @@ function pintarCesta() {
 
 // Clics en las tarjetas
 rejilla.addEventListener("click", evento => {
+  // Círculo de color: cambia la foto y marca el círculo elegido
+  const circulo = evento.target.closest(".color");
+  if (circulo) {
+    const articulo = circulo.closest("article");
+    const foto = articulo.querySelector(".foto");
+    const prenda = elementos.find(item => item.nombre === foto.dataset.nombre);
+    const indice = Number(circulo.dataset.color);
+    foto.dataset.color = indice;
+    foto.dataset.indice = 0;
+    foto.querySelector("img").src = prenda.colores[indice].archivo;
+    articulo.querySelectorAll(".color").forEach(c => {
+      c.classList.toggle("activo", c === circulo);
+      c.setAttribute("aria-pressed", c === circulo);
+    });
+    return;
+  }
   const mas = evento.target.closest(".mas");
   if (mas) {
     const foto = mas.closest(".foto");
@@ -139,11 +199,15 @@ rejilla.addEventListener("click", evento => {
   const prenda = elementos.find(item => item.nombre === boton.dataset.nombre);
   const talla = boton.dataset.talla;
   // Si ya está esa prenda en esa talla, solo sube la cantidad
-  const repetida = cesta.find(p => p.nombre === prenda.nombre && p.talla === talla);
+    // Color elegido en la tarjeta (si la prenda tiene colores)
+  const color = prenda.colores ? prenda.colores[Number(boton.closest(".foto").dataset.color || 0)] : null;
+  const nombreColor = color ? color.nombre : undefined;
+  // Si ya está esa prenda en esa talla y color, solo sube la cantidad
+  const repetida = cesta.find(p => p.nombre === prenda.nombre && p.talla === talla && p.color === nombreColor);
   if (repetida) {
     repetida.cantidad++;
   } else {
-    cesta.push({ ...prenda, talla, cantidad: 1 });
+    cesta.push({ ...prenda, talla, color: nombreColor, archivo: color ? color.archivo : prenda.archivo, cantidad: 1 });
   }
   pintarCesta();
   mostrarTallas(boton.closest(".foto"), false);
@@ -172,7 +236,7 @@ rejilla.addEventListener("click", evento => {
 
   const foto = flecha.closest(".foto");
   const prenda = elementos.find(item => item.nombre === foto.dataset.nombre);
-  const fotos = [prenda.archivo, ...prenda.fotos];
+  const fotos = fotosDe(prenda, Number(foto.dataset.color || 0));
   // El % hace que después de la última vuelva a la primera
   const indice = (Number(foto.dataset.indice || 0) + Number(flecha.dataset.mover) + fotos.length) % fotos.length;
   foto.dataset.indice = indice;

@@ -1,59 +1,70 @@
 // Estilos de la sección Novedades
 
+// Variables principales de color y breakpoint para móvil/tablet
 $color-texto: black;
 $color-fondo: white;
 $color-borde: #ccc;
 $tablet: 800px;
 
+// Contenedor general de la sección Novedades
 #novedades {
+  background: $color-fondo;
+  padding-inline: 14px; // Margen lateral en escritorio
+  padding-bottom: 24px; // Aire al final de la sección
+
+  @media (max-width: $tablet) {
+    padding-inline: 14px; // Margen lateral en móvil
+  }
+
   * {
     box-sizing: border-box;
     margin: 0;
   }
 
   h2 {
-    padding: 16px;
+    padding: 14px 0; // Sin doble sangría lateral junto al padding de #novedades
   }
 }
 
+// Rejilla de tarjetas y bloques multimedia
 .rejilla {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(5, 1fr); // 5 columnas en escritorio
+  gap: 8px; // Separación pequeña entre elementos
 
   @media (max-width: $tablet) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); // 2 columnas en móvil/tablet
+    gap: 8px; // Separación en móvil/tablet
   }
 }
 
-// Foto o vídeo de una prenda
+// Contenedor de imagen o vídeo de una prenda
 .foto {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  background: #eee;
+  position: relative; // Permite posicionar tallas, flechas y botón + encima
+  aspect-ratio: 2 / 3; // Proporción vertical tipo catálogo
+  overflow: hidden; // Recorta lo que sobresalga
+  background: #eee; // Fondo gris suave mientras carga
 }
 
-// Bloques solo de foto o vídeo (con "grande" ocupan 2 columnas)
+// Bloques editoriales (solo foto o vídeo)
 .media {
   position: relative;
   min-height: 300px;
 
   &.grande {
-    grid-column: span 2;
-    min-height: #{"max(300px, 36vw)"};
+    grid-column: span 2; // Ocupa el ancho de 2 columnas
   }
 
   img,
   video {
     position: absolute;
-    inset: 0;
+    inset: 0; // Ocupa todo el bloque
   }
 }
 
+// Ajuste común para que fotos y vídeos llenen el marco sin deformarse
 .foto,
 .media {
-
   img,
   video {
     display: block;
@@ -63,6 +74,7 @@ $tablet: 800px;
   }
 }
 
+// Etiqueta superior (por ejemplo "Nuevo")
 .etiqueta {
   position: absolute;
   top: 16px;
@@ -71,9 +83,10 @@ $tablet: 800px;
   font-size: 14px;
 }
 
+// Fila inferior con nombre y precio
 .info {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; // Nombre a la izquierda, precio a la derecha
   gap: 8px;
   padding: 10px;
   font-size: 14px;
@@ -84,19 +97,48 @@ $tablet: 800px;
   }
 }
 
-// Recuadro de tallas
+// Círculos para elegir el color de la prenda
+.colores {
+  display: flex;
+  gap: 8px;
+  padding: 0 10px 12px;
+}
+
+.color {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid $color-borde;
+  border-radius: 50%; // Círculo perfecto
+  background: var(--color); // Color definido desde el HTML/JS
+  cursor: pointer;
+
+  &.activo {
+    outline: 1px solid $color-texto; // Marca el color seleccionado
+    outline-offset: 2px;
+  }
+
+  // En pantallas táctiles se agrandan un poco para pulsar mejor
+  @media (hover: none) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// Recuadro de tallas (base para escritorio)
 .tallas {
   position: absolute;
   right: 8px;
   bottom: 8px;
   left: 8px;
+  z-index: 3; // Por encima de la imagen y de las flechas
   display: flex;
   justify-content: center;
   gap: 6px;
   padding: 10px;
-  background: rgba($color-fondo, 0.92);
-  opacity: 0;
-  transform: translateY(10px);
+  background: rgba($color-fondo, 0.92); // Blanco semitransparente
+  opacity: 0; // Oculto por defecto
+  transform: translateY(10px); // Ligero desplazamiento hacia abajo
   transition: opacity .25s, transform .25s;
 
   button {
@@ -107,37 +149,33 @@ $tablet: 800px;
     cursor: pointer;
 
     &:hover {
-      background: $color-texto;
+      background: $color-texto; // Invierte colores al pasar el ratón
       color: $color-fondo;
     }
   }
-
-  @media (max-width: $tablet) {
-    flex-wrap: wrap;
-  }
 }
 
-// Botón + (solo en pantallas táctiles)
+// Botón "+" para abrir tallas en pantallas táctiles
 .mas {
-  display: none;
+  display: none; // Oculto en ordenador
   position: absolute;
   right: 8px;
   bottom: 8px;
-  width: 40px;
-  height: 40px;
+  z-index: 4; // Por encima del recuadro de tallas
+  width: 34px;
+  height: 34px;
   border: none;
   border-radius: 50%;
-  background: $color-fondo;
+  background: rgba($color-fondo, 0.92);
   color: $color-texto;
-  font-size: 26px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
   transition: transform .25s;
 }
 
-// Ordenador: las tallas salen al pasar el ratón (o con teclado)
+// Ordenador: muestra las tallas al pasar el ratón o enfocar con teclado
 @media (hover: hover) {
-
   .foto:hover .tallas,
   .foto:has(:focus-visible) .tallas {
     opacity: 1;
@@ -145,40 +183,57 @@ $tablet: 800px;
   }
 }
 
-// Móvil: las tallas salen al pulsar el +
-@media (hover: none) {
+// Móvil / táctil: barra de tallas compacta en una sola fila (sin tapar la foto)
+@media (hover: none), (max-width: $tablet) {
   .mas {
-    display: block;
+    display: block; // Muestra el botón "+"
   }
 
   .tallas {
-    bottom: 56px;
-    visibility: hidden;
+    right: 6px;
+    bottom: 46px; // Justo encima del botón "+"
+    left: 6px;
+    flex-wrap: nowrap; // Evita que salte a dos filas
+    gap: 3px;
+    padding: 4px;
+    visibility: hidden; // Oculto hasta pulsar "+"
+    pointer-events: none; // Evita clics accidentales cuando está cerrado
+
+    button {
+      flex: 1 1 0; // Reparte el ancho por igual entre todas las tallas
+      min-width: 0; // Permite encoger en pantallas estrechas
+      padding: 4px 2px;
+      font-size: 11px; // Texto pequeño para que quepan todas
+      line-height: 1;
+    }
   }
 
+  // Estado abierto al pulsar "+"
   .foto.abierta {
     .tallas {
       visibility: visible;
       opacity: 1;
       transform: none;
+      pointer-events: auto;
     }
 
     .mas {
-      transform: rotate(45deg);
+      transform: rotate(45deg); // Gira el "+" para que parezca una "x"
     }
   }
 }
 
-// Estilos del panel de la cesta
+// Estilos del panel lateral (offcanvas) de la cesta
 #cartOffcanvas {
 
+  // Bordes redondeados para el bloque de envío y cada producto
   .envio,
   .cesta-item {
     border: 1px solid #e8e8e8;
     border-radius: 12px;
   }
 
-  // Barra de envío gratuito
+  // Barra de progreso de envío gratuito
   .envio {
     margin-bottom: 12px;
     padding: 12px;
@@ -211,7 +266,7 @@ $tablet: 800px;
     }
   }
 
-  // Cada producto
+  // Tarjeta de cada producto dentro de la cesta
   .cesta-item {
     position: relative;
     display: flex;
@@ -232,7 +287,7 @@ $tablet: 800px;
     }
 
     .nombre {
-      padding-right: 24px;
+      padding-right: 24px; // Deja hueco para el botón eliminar
       text-transform: uppercase;
     }
 
@@ -246,6 +301,7 @@ $tablet: 800px;
     }
   }
 
+  // Botón para quitar el producto de la cesta
   .eliminar {
     position: absolute;
     top: 12px;
@@ -253,6 +309,7 @@ $tablet: 800px;
     font-size: 10px;
   }
 
+  // Contenedor de botones de cantidad y papelera
   .controles {
     display: flex;
     align-items: center;
@@ -260,7 +317,7 @@ $tablet: 800px;
     margin-top: 8px;
   }
 
-  // Selector de cantidad en forma de píldora
+  // Selector de cantidad (- / número / +)
   .cantidad {
     display: inline-flex;
     align-items: center;
@@ -284,7 +341,7 @@ $tablet: 800px;
     cursor: pointer;
 
     &:disabled {
-      color: #bbb;
+      color: #bbb; // Atenúa el botón si no se puede reducir más
       cursor: default;
     }
   }
@@ -293,23 +350,24 @@ $tablet: 800px;
     color: #888;
   }
 
-  // Pie fijo
+  // Pie fijo del panel de la cesta
   .cesta-pie {
     padding: 16px;
     border-top: 1px solid #e8e8e8;
   }
 
+  // Botón principal para finalizar compra
   .finalizar {
     width: 100%;
     padding: 14px;
     border: 0;
-    border-radius: 12px;
+    border-radius: 0px;
     background: #111;
     color: white;
   }
 }
 
-// Flechas para pasar fotos
+// Flechas para cambiar entre fotos de la misma prenda
 .flecha {
   position: absolute;
   top: 50%;
@@ -323,7 +381,7 @@ $tablet: 800px;
   background: white;
   color: black;
   cursor: pointer;
-  opacity: 0;
+  opacity: 0; // Ocultas hasta hacer hover
   transition: opacity .25s;
 
   &.anterior {
@@ -335,10 +393,12 @@ $tablet: 800px;
   }
 }
 
+// Muestra las flechas al pasar el ratón sobre la foto
 .foto:hover .flecha {
   opacity: 1;
 }
 
+// En pantallas táctiles las flechas quedan siempre visibles
 @media (hover: none) {
   .flecha {
     opacity: 1;
