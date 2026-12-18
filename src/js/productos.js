@@ -2,11 +2,11 @@ const elementos = [
   // Fila 1
   { tipo: "prenda", nombre: "Chaqueta Tecnica Negra", precio: 159, archivo: "../media/img/snow1.webp",
     fotos: ["../media/img/snow2.webp", "../media/img/snow5.webp"] },
-  { tipo: "prenda", nombre: "Chaqueta Tecnica Blanca", precio: 159, archivo: "../media/img/snow2.webp",
-    fotos: ["../media/img/snow1.webp", "../media/img/snow6.webp"] },
+  { tipo: "prenda", nombre: "Chaqueta Tecnica Blanca", precio: 159, archivo: "../media/img/snow7.2.webp",
+    fotos: ["../media/img/snow7.webp", "../media/img/snow6.webp"] },
   { tipo: "media", archivo: "../media/img/snow6.webp", descripcion: "Detalle de la chaqueta" },
   { tipo: "prenda", nombre: "Gafas de Ski", precio: 55, archivo: "../media/img/glasses.webp",
-    fotos: ["../media/img/snow3.webp", "../media/img/snow7.webp"] },
+    fotos: ["../media-bruto/img/glasses2.jpeg", "../media/img/snow7.webp"] },
   // Fila 2
   { tipo: "media", archivo: "../media/img/sudaderas.jpg", descripcion: "Sudaderas negra y granate" },
   { tipo: "prenda", nombre: "Sudadera Negra", precio: 69, archivo: "../media/img/snow3.webp", nuevo: true,
