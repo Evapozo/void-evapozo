@@ -22,13 +22,13 @@ La portada recibe al usuario con una imagen a pantalla completa y cabecera trans
 
 ## Funcionalidades
 
-- **Catálogo dinámico (JS):** generado a partir de un array de datos, combinando productos, fotografía y vídeo.
-- **Galería por producto:** permite alternar entre varias fotos de cada prenda.
-- **Selector de talla:** integrado sobre la propia imagen y adaptado a ratón y pantallas táctiles.
-- **Cesta lateral:** añadir, eliminar y modificar cantidades, con subtotal y barra de progreso hasta el envío gratuito.
-- **Cabecera dinámica:** transparente sobre la portada y blanca al hacer scroll.
-- **Validación de formularios:** en el inicio de sesión y la newsletter.
-- **Imágenes responsivas:** adaptadas a cada dispositivo mediante `<picture>`.
+- **Catálogo dinámico (JS):** renderizado desde un array de datos (`productos.js`) que mezcla fichas de producto, fotografía y vídeo de campaña en bucle (`autoplay`, `muted`, `loop`, `playsinline`) sin controles nativos para mantener la estética minimalista.
+- **Galería por producto:** permite alternar entre varias vistas o ángulos de cada prenda directamente desde la tarjeta, facilitando revisar cortes, acabados y detalles antes de añadir a la cesta.
+- **Selector de color y talla:** permite cambiar entre variantes cromáticas de la prenda y elegir talla sobre la propia imagen, con interacción adaptada tanto a ratón como a pantallas táctiles en móvil para reducir pasos hasta la compra.
+- **Cesta lateral (*drawer*):** permite añadir, eliminar y modificar cantidades en tiempo real, recalculando el subtotal y actualizando una barra de progreso visual hacia el umbral de envío gratuito.
+- **Cabecera dinámica:** permanece transparente sobre la portada para dar protagonismo al *hero* y cambia a fondo sólido/blanco al hacer *scroll* para asegurar contraste y legibilidad en navegación, buscador, perfil y cesta.
+- **Validación de formularios:** comprueba campos y formatos en el inicio de sesión y en la suscripción a la newsletter, orientando al usuario con retroalimentación clara antes del envío.
+- **Imágenes responsivas y multimedia:** combina `<picture>` con `.webp` (incluyendo *media query* en el *hero* para escritorio y móvil) y respaldo `.jpg` en piezas estáticas, junto con audio ambiental (`<audio controls>`) en formato `.ogg` / `.mp3` bajo control manual del usuario.
 
 
 ---
